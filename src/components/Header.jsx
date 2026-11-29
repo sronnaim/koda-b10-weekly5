@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react'
 import { Link, NavLink } from 'react-router'
 import { LuLogIn, LuPlus, LuMenu, LuBell, LuX } from 'react-icons/lu'
 import UserChip from './UserChip'
-import { useSelector } from 'react-redux'
-import { APP_PATHS } from '../libs/router'
+import { paths } from '../app/paths'
+import { useCurrentUser } from '../features/session/session.hooks'
 
 /**
  * @typedef MobileMenuModalProps
@@ -26,7 +26,7 @@ function MobileMenuModal({ modalRef, user, handleSignIn }) {
     <dialog ref={modalRef} className='max-h-none max-w-none'>
       <div className='h-screen w-screen py-4 flex flex-col items-center justify-between'>
         <Link
-          to={APP_PATHS.home}
+          to={paths.home}
           className="inline-flex items-center font-serif font-bold text-lg p-2 text-secondary"
         >
           <svg
@@ -57,7 +57,7 @@ function MobileMenuModal({ modalRef, user, handleSignIn }) {
           <ul>
             <li>
               <NavLink
-                to={APP_PATHS.feed}
+                to={paths.feed}
                 className={({ isActive }) => isActive ? 'bg-primary text-on-primary flex justify-center py-2 px-3 rounded-full transition-colors duration-500' : 'flex justify-center py-2 px-3 rounded-full transition-colors duration-500'}
               >
                 Live Feed
@@ -65,7 +65,7 @@ function MobileMenuModal({ modalRef, user, handleSignIn }) {
             </li>
             <li>
               <NavLink
-                to={APP_PATHS.track}
+                to={paths.track}
                 className={({ isActive }) => isActive ? 'bg-primary text-on-primary flex justify-center py-2 px-3 rounded-full transition-colors duration-500' : 'flex justify-center py-2 px-3 rounded-full transition-colors duration-500'}
               >
                 Track
@@ -73,7 +73,7 @@ function MobileMenuModal({ modalRef, user, handleSignIn }) {
             </li>
             <li>
               <NavLink
-                to={APP_PATHS.help}
+                to={paths.help}
                 className={({ isActive }) => isActive ? 'bg-primary text-on-primary flex justify-center py-2 px-3 rounded-full transition-colors duration-500' : 'flex justify-center py-2 px-3 rounded-full transition-colors duration-500'}
               >
                 How It Works
@@ -83,7 +83,7 @@ function MobileMenuModal({ modalRef, user, handleSignIn }) {
         </nav>
         <div className='text-on-surface text-xs grid gap-2'>
           <span className='flex items-center'>
-            {user && <NavLink to={APP_PATHS.home} className="px-1! relative w-fit"><LuBell size={16} /><span className='absolute translate-x-3 -translate-y-5 w-1.5 h-1.5 rounded-full bg-primary flex' /></NavLink>}
+            {user && <NavLink to={paths.home} className="px-1! relative w-fit"><LuBell size={16} /><span className='absolute translate-x-3 -translate-y-5 w-1.5 h-1.5 rounded-full bg-primary flex' /></NavLink>}
             {user ? <UserChip user={user} /> : <button
               className="flex justify-center items-center gap-2 py-2 px-3 rounded-full"
               onClick={handleSignIn}
@@ -94,7 +94,7 @@ function MobileMenuModal({ modalRef, user, handleSignIn }) {
 
           </span>
           <Link
-            to={APP_PATHS.report.new.root}
+            to={paths.newReport}
             className="flex justify-center items-center gap-2 bg-primary py-2 px-3 text-on-primary rounded-full"
           >
             <LuPlus />
@@ -132,7 +132,7 @@ function MenuBtn(props) {
  * @param {HeaderProps} props 
  */
 export default function Header({ authDialogRef }) {
-  const user = useSelector(state => state.auth)
+  const user = useCurrentUser()
   const modalRef = useRef(null)
 
   function handleSignIn() {
@@ -160,7 +160,7 @@ export default function Header({ authDialogRef }) {
       <header className="z-50 bg-surface-container inset-0 border-b border-outline">
         <div className="px-4 py-2 mx-auto h-full flex justify-between relative md:max-w-272">
           <Link
-            to={APP_PATHS.home}
+            to={paths.home}
             className="inline-flex items-center font-serif font-bold text-lg p-2 text-secondary"
           >
             <svg
@@ -192,7 +192,7 @@ export default function Header({ authDialogRef }) {
               <ul className="md:flex md:items-center md:justify-center">
                 <li>
                   <NavLink
-                    to={APP_PATHS.feed}
+                    to={paths.feed}
                     className={({ isActive }) => isActive ? 'bg-primary text-on-primary flex justify-center py-2 px-3 rounded-full transition-colors duration-500' : 'flex justify-center py-2 px-3 rounded-full transition-colors duration-500'}
                   >
                     Live Feed
@@ -200,7 +200,7 @@ export default function Header({ authDialogRef }) {
                 </li>
                 <li>
                   <NavLink
-                    to={APP_PATHS.track}
+                    to={paths.track}
                     className={({ isActive }) => isActive ? 'bg-primary text-on-primary flex justify-center py-2 px-3 rounded-full transition-colors duration-500' : 'flex justify-center py-2 px-3 rounded-full transition-colors duration-500'}
                   >
                     Track
@@ -208,7 +208,7 @@ export default function Header({ authDialogRef }) {
                 </li>
                 <li>
                   <NavLink
-                    to={APP_PATHS.help}
+                    to={paths.help}
                     className={({ isActive }) => isActive ? 'bg-primary text-on-primary flex justify-center py-2 px-3 rounded-full transition-colors duration-500' : 'flex justify-center py-2 px-3 rounded-full transition-colors duration-500'}
                   >
                     How It Works
@@ -218,7 +218,7 @@ export default function Header({ authDialogRef }) {
             </nav>
             <div className="md:flex md:items-center gap-2">
               <span className='flex items-center my-2'>
-                {user && <NavLink to={APP_PATHS.home} className="px-1! relative w-fit"><LuBell size={16} /><span className='absolute translate-x-2 -translate-y-2 w-1.5 h-1.5 rounded-full bg-primary flex' /></NavLink>}
+                {user && <NavLink to={paths.home} className="px-1! relative w-fit"><LuBell size={16} /><span className='absolute translate-x-2 -translate-y-2 w-1.5 h-1.5 rounded-full bg-primary flex' /></NavLink>}
                 {user ? <UserChip user={user} /> : <button
                   className="flex justify-center items-center gap-2 py-2 px-3 rounded-full"
                   onClick={handleSignIn}
@@ -229,7 +229,7 @@ export default function Header({ authDialogRef }) {
 
               </span>
               <Link
-                to={APP_PATHS.report.new.root}
+                to={paths.newReport}
                 className="flex justify-center items-center gap-2 bg-primary py-2 px-3 text-on-primary rounded-full"
               >
                 <LuPlus />

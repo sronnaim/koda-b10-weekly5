@@ -3,13 +3,12 @@ import PasswordField from "./PasswordField"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
-import { CreateUserSchema } from "../schemas/users"
 import { useNavigate } from "react-router"
 import { LoginSchema } from "../schemas/auth"
 import FieldError from "./ui/FieldError"
-import { authenticate as apiAuth, createUser as apiRegisterUser } from "../api/users"
-import { useDispatch } from "react-redux"
-import { login } from "../redux/slices/auth.slice"
+import { CreateUserSchema } from "../features/users/schema/users.schema"
+import { login } from "../features/session/session.api"
+import { registerUser } from "../features/users/users.api"
 
 function LoginForm() {
   const navigate = useNavigate()
@@ -21,19 +20,18 @@ function LoginForm() {
     formState: { errors },
   } = useForm({ resolver: yupResolver(LoginSchema) })
 
-  const rdxDispatch = useDispatch()
-  function onSubmit(data) {
-    const authenticatedUser = apiAuth(data.email, data.password)
+  async function onSubmit(data) {
+    try {
+      await login(data.email, data.password)
 
-    if (!authenticatedUser) {
-      setError('password', { message: "Incorrect credentials" })
-      return
+      window.alert('Logged in successfully!')
+      navigate('/account')
+    } catch (err) {
+      if (err.status === 401)
+        return setError('password', { message: "Incorrect credentials" })
+
+      setError('password', { message: 'Login failed, try again later' })
     }
-
-    rdxDispatch(login(authenticatedUser))
-
-    window.alert('Logged in successfully!')
-    navigate('/account')
   }
 
   return (
@@ -66,19 +64,20 @@ function RegisterForm() {
     formState: { errors },
   } = useForm({ resolver: yupResolver(CreateUserSchema) })
 
-  const rdxDispatch = useDispatch()
-
   async function onSubmit(data) {
-    const registeredUser = apiRegisterUser(data)
-
-    if (!registeredUser) {
-      setError('email', { message: 'Email is already registered' })
-      return
+    try {
+      await registerUser(data)
+      window.alert('Account created successfully!')
+      navigate('/feed')
+    } catch (err) {
+      if (err.status === 409) {
+        if (err.message.toLowerCase().includes('nik'))
+          setError('nik', { message: 'NIK already registered' })
+        else
+          setError('email', { message: 'Email already registered' })
+      }
+      console.error(err)
     }
-
-    rdxDispatch(login(registeredUser))
-    window.alert('Account created successfully!')
-    navigate('/feed')
   }
 
   return (

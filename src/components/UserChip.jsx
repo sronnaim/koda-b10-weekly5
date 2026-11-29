@@ -1,23 +1,23 @@
-import { useState } from 'react'
-import { LuChevronDown, LuChevronUp, LuLogOut, LuUser } from 'react-icons/lu'
-import { Link, useNavigate } from 'react-router'
-import { useDispatch } from 'react-redux'
-import { logout } from '../redux/slices/auth.slice'
-import { APP_PATHS } from '../libs/router'
-
 /**
  * @typedef {Object} UserChipProps
- * @property {import('../api/users').User} user
+ * @property {any} user
  */
+
+import { LuChevronDown, LuChevronUp, LuLogOut, LuUser } from "react-icons/lu"
+import { Link, useNavigate } from "react-router"
+import { paths } from "../app/paths"
+import { useState } from "react"
+import { logout } from "../features/session/session.api"
+import { useCurrentUser, useSessionToken } from "../features/session/session.hooks"
 
 /**
  * 
  * @param {UserChipProps} props 
  */
-function UserChip({ user }) {
+function UserChip() {
+  const user = useCurrentUser()
+  const token = useSessionToken()
   const navigate = useNavigate()
-  const rdxDispatch = useDispatch()
-
 
   const [expanded, setExpanded] = useState(false)
 
@@ -27,10 +27,17 @@ function UserChip({ user }) {
     setExpanded(!expanded)
   }
 
-  function handleLogout() {
-    rdxDispatch(logout())
-    window.alert("You've been logged out!")
-    navigate('/')
+  async function handleLogout() {
+    try {
+      await logout(token)
+      window.alert("You've been logged out!")
+    } catch (err) {
+      console.error(err)
+      window.alert('Whoops, something happened!')
+      window.alert("You've been logged out anyway.")
+    } finally {
+      navigate('/')
+    }
   }
 
   function handleBlur(e) {
@@ -54,11 +61,11 @@ function UserChip({ user }) {
         </span>
         <span className='flex items-center'>
           <LuUser size={10} />
-          <Link to={APP_PATHS.account.complaints} className='truncate'>My Filed Reports</Link>
+          <Link to={paths.myComplaints} className='truncate'>My Filed Reports</Link>
         </span>
         <span className='flex items-center text-danger'>
           <LuLogOut size={10} />
-          <Link to={APP_PATHS.home} onClick={handleLogout}>Sign Out</Link>
+          <Link to={paths.home} onClick={handleLogout}>Sign Out</Link>
         </span>
       </div>
       }

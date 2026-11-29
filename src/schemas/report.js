@@ -1,6 +1,6 @@
 import { LuBuilding, LuDroplet, LuSun, LuTrash2, LuTriangleAlert, LuVolume2 } from 'react-icons/lu'
 import { array, boolean, mixed, number, object, string } from 'yup'
-import { APP_PATHS } from '../libs/router'
+import { paths } from '../app/paths'
 
 export const REPORT_CATEGORIES = {
   'cat-1': {
@@ -142,7 +142,7 @@ export const FILE_REPORT_STEPS = Object.freeze({
     label: 'Topic',
     title: 'What needs fixing?',
     desc: 'Select the municipal service category that best matches the issue observed.',
-    path: APP_PATHS.report.new.root,
+    path: paths.newReport,
     fields: [REPORT_FIELDS.cat]
   },
   location: {
@@ -150,7 +150,7 @@ export const FILE_REPORT_STEPS = Object.freeze({
     label: 'Location',
     title: 'Where is it located?',
     desc: 'Provide street address, RT/RW, or notable landmark for inspection crews.',
-    path: APP_PATHS.report.new.location,
+    path: paths.newReportLocation,
     fields: [REPORT_FIELDS.area, REPORT_FIELDS.address]
   },
   evidence: {
@@ -158,7 +158,7 @@ export const FILE_REPORT_STEPS = Object.freeze({
     label: 'Proof',
     title: 'Attach evidence',
     desc: 'Reports with photographic proof or audio notes are prioritized by field dispatchers.',
-    path: APP_PATHS.report.new.evidence,
+    path: paths.newReportEvidence,
     fields: [REPORT_FIELDS.evidences]
   },
   details: {
@@ -166,7 +166,7 @@ export const FILE_REPORT_STEPS = Object.freeze({
     label: 'Review & Send',
     title: 'Report summary & declaration',
     desc: 'Review the report and choose notifications before final submission.',
-    path: APP_PATHS.report.new.details,
+    path: paths.newReportDetails,
     fields: [REPORT_FIELDS.title, REPORT_FIELDS.details, REPORT_FIELDS.asAnon, REPORT_FIELDS.name, REPORT_FIELDS.email, REPORT_FIELDS.phone, REPORT_FIELDS.alertEmail, REPORT_FIELDS.alertSms, REPORT_FIELDS.confirmation]
   }
 })
