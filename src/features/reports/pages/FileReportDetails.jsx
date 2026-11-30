@@ -1,18 +1,15 @@
 import { useFormContext } from "react-hook-form"
 import { LuLock } from "react-icons/lu"
-import { useSelector } from "react-redux"
-import { useState } from "react"
 import FieldError from "../../../components/ui/FieldError"
+import { useCurrentUser } from "../../session/session.hooks"
 
 function FileReportDetails() {
-  // const { id } = useSelector(state => state.auth)
-  // const { register, formState: { errors } } = useFormContext()
-
-  // const [user] = useState(() => id ? findUserById(id) : null)
+  const user = useCurrentUser()
+  const { register, formState: { errors } } = useFormContext()
 
   return (
     <div id="new-report-4" className="mt-6 flex flex-col gap-4">
-      {/* <label className="font-mono uppercase text-xs flex flex-col font-medium">
+      <label className="font-mono uppercase text-xs flex flex-col font-medium">
         <span>Concise Title *</span>
         <input name="title"
           className="border p-3 mt-2 border-outline rounded-xl font-sans text-sm text-secondary"
@@ -87,7 +84,7 @@ function FileReportDetails() {
         I confirm this incident was authentically observed on-site under Law No.
         25/2009.
       </label>
-      <FieldError error={errors.confirmation} /> */}
+      <FieldError error={errors.confirmation} />
     </div>
   )
 }

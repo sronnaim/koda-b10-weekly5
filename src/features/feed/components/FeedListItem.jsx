@@ -3,6 +3,7 @@ import StatusBadge from '../../../components/ui/StatusBadge'
 import { generatePath, Link } from 'react-router'
 import { REPORT_CATEGORIES } from '../../../schemas/report'
 import { paths } from '../../../app/paths'
+import { format, fromUnixTime } from 'date-fns'
 
 /**
  * @typedef {Object} FeedListItemProps
@@ -63,7 +64,7 @@ function FeedListItem({ report }) {
               <LuFileText />
               <span>x proofs</span>
             </span>
-            <span>{moment(report.createdAt).format('MMM E')}</span>
+            <span>{format(fromUnixTime(report.createdAt), 'MMM E')}</span>
             <Link to={generatePath(paths.reportDetail, { id: report.id })} className="text-primary font-semibold font-sans">Track
               → </Link>
           </div>

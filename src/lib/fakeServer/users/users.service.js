@@ -1,6 +1,6 @@
 import { getUnixTime } from "date-fns"
-import { createUser, deleteUserAndDeps, findUserByEmail, findUserById, findUserByNIK, getAll, updateUser } from './users.repo'
-import { createSession, findSession, revokeSession } from '../sessions/sessions.repo'
+import { createUser, deleteUserAndDeps, findUserByEmail, findUserById, findUserByNIK, updateUser } from './users.repo'
+import { createSession } from '../sessions/sessions.repo'
 import { FakeError } from '../error'
 import { requireUser } from "../sessions/sessions.service"
 
@@ -16,8 +16,8 @@ import { requireUser } from "../sessions/sessions.service"
  * @param {UserNotSafe} user
  * @returns {User}
  */
-function toUserSafe(user) {
-  const { password, ...safe } = user
+export function toUserSafe(user) {
+  const { password: _, ...safe } = user
 
   return safe
 }
@@ -30,6 +30,29 @@ function normalizeEmail(email) {
   return email.trim().toLowerCase()
 }
 
+/**
+ * @param {string} id 
+ * @returns {Promise<User | null>}
+ */
+async function getUserById(id) {
+  const foundUSer = await findUserById(id)
+
+  return foundUSer ? toUserSafe(foundUSer) : null
+}
+
+export async function getUserPublic(id) {
+  const foundUser = await getUserById(id)
+
+  if (!foundUser) return null
+
+  return {
+    id: foundUser.id,
+    fullName: foundUser.fullName,
+    email: foundUser.email,
+    role: foundUser.role,
+    createdAt: foundUser.createdAt,
+  }
+}
 
 /**
  * @param {import("../../../features/users/schema/users.schema").CreateUser} createData
@@ -59,10 +82,22 @@ export async function registerUser(createData) {
 
 /**
  * @param {string} token 
- * @param {import("../../../features/users/schema/users.schema").UpdateUser} update 
+ * @param {import("../../../features/users/schema/users.schema").UpdateProfile} update 
  */
-export async function updateUserWithToken(token, update) {
+export async function updateProfileWithToken(token, update) {
+  const email = normalizeEmail(update.email)
   const currentUser = await requireUser(token)
+
+  const dupeEmail = await findUserByEmail(email)
+  if (dupeEmail && dupeEmail.id !== currentUser.id)
+    throw new FakeError(409, 'Email already registered')
+
+  if (update.nik) {
+    const dupeNik = await findUserByNIK(update.nik)
+
+    if (dupeNik && dupeNik.id !== currentUser.id)
+      throw new FakeError(409, 'NIK already registered')
+  }
 
   const updatedUser = {
     ...currentUser,
@@ -71,47 +106,6 @@ export async function updateUserWithToken(token, update) {
 
   await updateUser(updatedUser)
 
-  return toUserSafe(updatedUser)
-}
-
-/**
- * @param {string} token 
- * @param {string} newEmail 
- */
-export async function updateUserEmailWithToken(token, newEmail) {
-  const normalizedNew = normalizeEmail(newEmail)
-  const currentUser = await requireUser(token)
-  const dupeFound = (await getAll()).find(u => u.email === normalizedNew && u.id !== currentUser.id)
-
-  if (dupeFound)
-    throw new FakeError(409, 'Email already registered')
-
-  const updatedUser = {
-    ...currentUser,
-    email: normalizedNew
-  }
-
-  await updateUser(updatedUser)
-  return toUserSafe(updatedUser)
-}
-
-/**
- * @param {string} token 
- * @param {string} newNIK 
- */
-export async function updateUserNIKWithToken(token, newNIK) {
-  const currentUser = await requireUser(token)
-  const foundUser = await findUserByNIK(newNIK)
-
-  if (foundUser && foundUser.id !== currentUser.id)
-    throw new FakeError(409, 'NIK already registered')
-
-  const updatedUser = {
-    ...currentUser,
-    nik: newNIK
-  }
-
-  await updateUser(updatedUser)
   return toUserSafe(updatedUser)
 }
 
@@ -130,12 +124,7 @@ export async function authenticate(email, password) {
 
   return {
     token,
-    user: {
-      id: foundUser.id,
-      email: foundUser.email,
-      fullName: foundUser.fullName,
-      role: foundUser.role
-    }
+    user: toUserSafe(foundUser)
   }
 }
 

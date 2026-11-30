@@ -1,28 +1,25 @@
 import { yupResolver } from "@hookform/resolvers/yup"
 import { useForm } from "react-hook-form"
-import { useDispatch } from "react-redux"
 import { useOutletContext } from "react-router"
 import { UpdateProfileSchema } from "../../users/schema/users.schema"
 import FieldError from "../../../components/ui/FieldError"
+import { updateProfile } from "../account.api"
 
 
 function MyProfile() {
-  // const user = useOutletContext()
-  // const rdxDispatch = useDispatch()
+  const { user } = useOutletContext()
+  const { register, handleSubmit, formState: { errors } } = useForm({
+    mode: 'onSubmit',
+    resolver: yupResolver(UpdateProfileSchema)
+  })
 
-  // const { register, handleSubmit, formState: { errors } } = useForm({
-  //   mode: 'onSubmit',
-  //   resolver: yupResolver(UpdateProfileSchema)
-  // })
-
-  // function onSubmit(data) {
-  //   const updatedUser = updateUserById(user.id, data)
-
-  //   rdxDispatch(refresh())
-
-  //   if (updatedUser)
-  //     window.alert('Updated')
-  // }
+  async function onSubmit(data) {
+    try {
+      await updateProfile(data)
+    } catch (err) {
+      console.log(err)
+    }
+  }
 
   return (
     <div className="bg-surface-container rounded-2xl px-8 py-6 border border-outline md:max-w-160 mt-4"
@@ -31,7 +28,7 @@ function MyProfile() {
         <h2 className="text-lg font-serif font-semibold text-secondary">Filer Identity & Preferences</h2>
         <p className="text-xs">Used to pre-fill future complaint forms and verify status inquiries.</p>
       </hgroup>
-      {/* <form className="flex flex-col gap-4 mt-4" onSubmit={handleSubmit(onSubmit)} noValidate>
+      <form className="flex flex-col gap-4 mt-4" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div>
           <label className="flex flex-wrap gap-4 items-center cursor-pointer">
             <span
@@ -81,7 +78,7 @@ function MyProfile() {
           className="w-fit font-semibold px-4 py-2 bg-primary text-on-primary rounded-full">Save
           profile
           change</button>
-      </form> */}
+      </form>
     </div>
   )
 }

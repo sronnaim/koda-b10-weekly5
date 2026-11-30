@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { authenticate } from "../../../lib/fakeServer/users/users.service";
+import { authenticate, updateProfileWithToken } from "../../../lib/fakeServer/users/users.service";
 import { logout } from "../../../lib/fakeServer/sessions/sessions.service";
+import { verifyToken } from "../../../features/session/session.api";
 
 export const loginThunk = createAsyncThunk(
   'session/login',
@@ -26,6 +27,34 @@ export const logoutThunk = createAsyncThunk(
         status: err.status,
         message: err.message
       })
+    }
+  }
+)
+
+export const syncSessionThunk = createAsyncThunk(
+  'session/sync',
+  async (_, { getState, rejectWithValue }) => {
+    try {
+      const token = selectToken(getState())
+      if (!token) throw { status: 401, message: 'No session' }
+
+      return await verifyToken(token)
+    } catch (err) {
+      return rejectWithValue({
+        status: err.status,
+        message: err.message
+      })
+    }
+  }
+)
+
+export const updateProfileThunk = createAsyncThunk(
+  'session/updateProfile',
+  async (update, { getState, rejectWithValue }) => {
+    try {
+      return await updateProfileWithToken(selectToken(getState()), update)
+    } catch (err) {
+      return rejectWithValue({ status: err.status ?? 500, message: err.message })
     }
   }
 )
@@ -88,7 +117,38 @@ export const sessionSlice = createSlice({
           }
         }
       })
+      .addAsyncThunk(syncSessionThunk, {
+        fulfilled(state, { payload }) {
+          return {
+            ...state,
+            user: payload,
+          }
+        },
+        rejected() {
+          return {
+            ...initialState,
+            status: 'failed'
+          }
+        }
+      })
+      .addAsyncThunk(updateProfileThunk, {
+        fulfilled(state, { payload }) {
+          return {
+            ...state,
+            user: payload
+          }
+        }
+      })
+  ,
+  selectors: {
+    selectUser(state) {
+      return state.user
+    },
+    selectToken(state) {
+      return state.token
+    }
+  }
 })
 
-
+export const { selectToken, selectUser } = sessionSlice.selectors
 export default sessionSlice.reducer

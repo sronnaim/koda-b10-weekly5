@@ -5,13 +5,13 @@ import { REPORT_CATEGORIES, REPORT_FIELDS } from "../../../schemas/report"
 const categories = Object.entries(REPORT_CATEGORIES)
 
 function FileReportCategory() {
-  // const { register, formState: { errors } } = useFormContext()
+  const { register, formState: { errors } } = useFormContext()
   return (
     <fieldset id="new-report-1">
       <legend className="sr-only">
         Select the municipal service category that best matches the issue observed.
       </legend>
-      {/* <div className="grid grid-cols-2 gap-2 mt-6">
+      <div className="grid grid-cols-2 gap-2 mt-6">
         {categories.map(([key, value]) => (
           <label
             key={key}
@@ -20,8 +20,7 @@ function FileReportCategory() {
               <value.Icon className="text-primary" />
               <span className="text-sm font-semibold text-secondary grow">{value.label}</span>
               <span
-                className="px-2 py-1 bg-success-container text-on-success-container text-2xs rounded-full">{value.sla}
-                SLA</span>
+                className="px-2 py-1 bg-success-container text-on-success-container text-2xs rounded-full">{`${value.sla} SLA`}</span>
             </span>
             <span className="text-xs font-medium">{value.short}</span>
             <span className="text-xs text-on-surface-low">{value.long}</span>
@@ -29,7 +28,7 @@ function FileReportCategory() {
           </label>
         ))}
       </div>
-      <FieldError error={errors.cat} /> */}
+      <FieldError error={errors.cat} />
     </fieldset>
   )
 }

@@ -1,24 +1,20 @@
 import { useForm } from "react-hook-form"
 import { useOutletContext } from "react-router"
 import { yupResolver } from "@hookform/resolvers/yup"
-import { useDispatch } from "react-redux"
 import { ALERT_OPTIONS, UpdateAlertsSchema } from "../../users/schema/users.schema"
 import FieldError from "../../../components/ui/FieldError"
 
 function MyAlerts() {
-  // const user = useOutletContext()
-  // const rdxDispatch = useDispatch()
+  const { user } = useOutletContext()
 
-  // const { register, handleSubmit, formState: { errors } } = useForm({
-  //   resolver: yupResolver(UpdateAlertsSchema),
-  //   defaultValues: { alerts: user.alerts }
-  // })
+  const { register, handleSubmit, formState: { errors } } = useForm({
+    resolver: yupResolver(UpdateAlertsSchema),
+    defaultValues: { alerts: user.alerts }
+  })
 
-  // function onSubmit(data) {
-  //   updateUserById(user.id, data)
-  //   rdxDispatch(refresh())
-  //   window.alert('Preferences updated')
-  // }
+  function onSubmit(data) {
+    window.alert('Preferences updated')
+  }
 
   return (
     <div className="bg-surface-container rounded-2xl px-8 py-6 border border-outline md:max-w-160 mt-4" id="alerts">
@@ -26,7 +22,7 @@ function MyAlerts() {
         <h2 className="text-lg font-serif font-semibold text-secondary">Dispatch Notification Preferences</h2>
         <p className="text-xs">Control when municipal bureaus may send automated status alerts.</p>
       </hgroup>
-      {/* <form className="flex flex-col gap-4 mt-4" onSubmit={handleSubmit(onSubmit)}>
+      <form className="flex flex-col gap-4 mt-4" onSubmit={handleSubmit(onSubmit)}>
         <label htmlFor="email-status" className="text-xs grid grid-cols-[auto_1fr] items-start gap-2">
           <input type="checkbox" value={ALERT_OPTIONS.STATUS_UPDATE} id="email-status" className="row-span-2" {...register('alerts')} />
           <span className="font-semibold text-secondary">Email Status Transitions</span>
@@ -49,7 +45,7 @@ function MyAlerts() {
           className="w-fit font-semibold px-4 py-2 bg-primary mt-2 text-on-primary rounded-full">Update alert
           preferences</button>
         <FieldError error={errors.alerts} />
-      </form> */}
+      </form>
     </div>
   )
 }

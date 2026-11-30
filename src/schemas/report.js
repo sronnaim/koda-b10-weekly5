@@ -58,7 +58,7 @@ export const REPORT_CATEGORY_IDS = Object.entries(REPORT_CATEGORIES).map(([key])
 
 export const REPORT_STATUSES = Object.freeze({
   SUBMITTED: 'submitted',
-  RECEIVED: 'redeived',
+  RECEIVED: 'received',
   IN_REVIEW: 'in-review',
   ASSIGNED: 'assigned',
   AWAITING_INFO: 'awaiting-info',
@@ -130,6 +130,10 @@ export const ReportSchema = object({
  */
 
 export const CreateReportSchema = ReportSchema.pick(['cat', 'area', 'address', 'title', 'details', 'asAnon', 'name', 'email', 'phone', 'evidences', 'alertEmail', 'alertSms', 'confirmation'])
+
+/**
+ * @typedef {import('yup').InferType<typeof CreateReportSchema>} CreateReport
+ */
 
 /** @type {{ [K in keyof import("yup").InferType<typeof CreateReportSchema>]: K }} */
 export const REPORT_FIELDS = Object.fromEntries(

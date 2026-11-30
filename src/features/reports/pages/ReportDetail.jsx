@@ -2,26 +2,35 @@ import { LuArrowLeft, LuShare, LuSearch, LuClock, LuThumbsUp, LuUser, LuCpu, LuS
 import { Link, useParams } from 'react-router'
 import StatusBadge from '../../../components/ui/StatusBadge'
 import { REPORT_CATEGORIES } from '../../../schemas/report'
-import { useSelector } from 'react-redux'
 import { paths } from '../../../app/paths'
+import { format, fromUnixTime } from 'date-fns'
+import { getReportById } from '../reports.api'
+import { useAsync } from '../../../hooks/useAsync'
+
+const HEADINGS = {
+  404: 'Report could not be found',
+  500: 'Something went wrong'
+}
 
 function Report() {
-  // const { id } = useParams()
+  const { id } = useParams()
 
-  // const r = useSelector(state => state.reports).find(r => r.id === id)
+  const [report, loading, error] = useAsync(() => getReportById(id), {}, [id])
 
-  // const d = r ? moment(r.createdAt) : null
+  if (loading)
+    return <main>Loading...</main>
 
-  // if (!r)
-  return (
-    <main className="mx-auto max-w-272 grow px-4 mt-16 text-center">
-      <h1 className="font-serif text-xl text-secondary font-semibold">Report not found</h1>
-      <p className="text-sm text-on-surface-low mt-2">
-        It may have been removed, or the link is wrong.
-      </p>
-      <Link to={paths.feed} className="inline-block mt-4 text-primary text-sm">Back to live feed</Link>
-    </main>
-  )
+  if (error)
+    return (
+      <main className="mx-auto max-w-272 grow px-4 mt-16 text-center">
+        <h1 className="font-serif text-xl text-secondary font-semibold">{HEADINGS[error.status]}</h1>
+        <p className="text-sm text-on-surface-low mt-2">
+          {error.message}
+        </p>
+        <Link to={paths.feed} className="inline-block mt-4 text-primary text-sm">Back to live feed</Link>
+      </main>
+    )
+
   return (
     <main className="max-w-272 mx-auto px-4">
       <div className="mt-10 md:mt-16 grid md:grid-cols-[1fr_auto] gap-6">
@@ -38,7 +47,7 @@ function Report() {
         <div className="flex flex-col gap-6">
           <div className="bg-surface-container border border-outline p-7 rounded-2xl flex flex-col gap-4">
             <div className="flex flex-wrap gap-4">
-              <StatusBadge size='lg' status={r.status} />
+              <StatusBadge size='lg' status={report.status} />
               <span className="font-mono text-xs inline-flex items-center gap-2 grow">
                 <LuClock />
                 <time dateTime="">18h 59h</time>left</span>
@@ -46,12 +55,12 @@ function Report() {
                 <LuThumbsUp className='text-primary' />
                 <span className="text-on-surface">Upvote</span>
                 <span className="sr-only">Give a like</span>
-                <span className="sr-only">Liked by {r.upvotes} citizens</span>
-                <span aria-hidden="true" className="text-secondary font-mono">({r.upvotes})</span>
+                <span className="sr-only">Liked by {report.upvotes} citizens</span>
+                <span aria-hidden="true" className="text-secondary font-mono">({report.upvotes})</span>
               </button>
             </div>
-            <h1 className="font-serif text-3xl font-bold text-secondary">{r.title}</h1>
-            <p className="font-body text-sm">{r.details}</p>
+            <h1 className="font-serif text-3xl font-bold text-secondary">{report.title}</h1>
+            <p className="font-body text-sm">{report.details}</p>
             <h2 className="border-t pt-6 border-outline uppercase font-mono font-medium text-on-surface-low text-xs">
               Resolution
               Pipeline</h2>
@@ -141,9 +150,9 @@ function Report() {
                   Submitted
                 </span>
               </hgroup>
-              <span className="flex text-xs flex-wrap font-semibold gap-1">"Anon"<time
+              <span className="flex text-xs flex-wrap font-semibold gap-1">{report.author.fullName}<time
                 className="font-mono text-on-surface-low font-normal"
-                datetime={d.format()}>· {d.format('MMM D, HH:mm A')}</time></span>
+                datetime={fromUnixTime(report.createdAt).toISOString()}>· {format(fromUnixTime(report.createdAt), 'MMM d, h:mm a')}</time></span>
               <span className="text-xs my-2 border border-outline p-4 rounded-2xl">Citizen attached evidences.</span>
             </li>
             <li className="grid grid-cols-[auto_1fr] grid-rows-[auto_auto_auto]">
@@ -175,7 +184,7 @@ function Report() {
                   <LuShieldCheck />
                 </span>
                 <div className="bg-outline absolute w-px -z-1 mx-auto h-[90%] -translate-y-2 inset-0 transform"
-                  aria-hidden="true"></div>
+                  aria-hidden="true" />
               </div>
               <hgroup className="flex gap-2 text-xs items-center">
                 <h3 className="font-semibold text-secondary text-sm">Case accepted by Duty Triage Coordinator</h3>
@@ -199,7 +208,7 @@ function Report() {
           <aside className="bg-surface-container p-6 rounded-2xl border border-outline">
             <hgroup className="font-mono uppercase flex flex-col gap-2 pb-4 border-b border-outline">
               <span className="text-on-surface-low text-xs font-medium">Tracking Code</span>
-              <h2 className="text-xl font-semibold text-primary">CMP-2026-8841</h2>
+              <h2 className="text-xl font-semibold text-primary">{report.id}</h2>
             </hgroup>
             <ul
               className="flex flex-col gap-4 pt-4 [&_h3]:text-2xs [&_h3]:font-mono [&_h3]:text-on-surface-low [&_h3]:uppercase [&_p]:text-secondary [&_p]:text-xs [&_p]:font-semibold">
@@ -209,23 +218,23 @@ function Report() {
               </li>
               <li>
                 <h3>Category</h3>
-                <p>{REPORT_CATEGORIES[r.cat].label}</p>
+                <p>{REPORT_CATEGORIES[report.cat].label}</p>
               </li>
               <li>
                 <h3>Location</h3>
                 <p>
-                  <span>{r.address}
+                  <span>{report.address}
                   </span>
-                  <span>{r.area}</span>
+                  <span>{report.area}</span>
                 </p>
               </li>
               <li>
                 <h3>Reported</h3>
-                <p>{d.format('MMM D, YYYY')}</p>
+                <p>{format(fromUnixTime(report.createdAt), 'MMM d, yyyy')}</p>
               </li>
               <li>
                 <h3>Reported By</h3>
-                <p>Anon</p>
+                <p>{report.author.fullName}</p>
               </li>
               <li>
                 <h3>Field Officer</h3>
@@ -240,11 +249,11 @@ function Report() {
               </li>
             </ul>
             <div className="flex mt-6 pt-4 border-t border-outline h-fit">
-              <a href="./report-an-issue.html"
+              <Link to={paths.newReport}
                 className="bg-primary text-xs text-on-primary rounded-full md:w-full text-center px-4 py-2 font-semibold">Report
                 similar issue
                 nearby
-              </a>
+              </Link>
             </div>
           </aside>
         </div>

@@ -31,6 +31,8 @@ import ReceiptPage from './features/receipt/pages/Receipt'
 import HelpPage from './features/help/pages/Help'
 import AdminPage from './features/admin/pages/Admin'
 import { appPersistor, appStore } from './app/redux/store'
+import { authMiddleware } from './app/middlewares'
+import { syncSessionThunk } from './app/redux/slices/session.slice'
 
 const router = createBrowserRouter([{
   Component: AppLayout,
@@ -39,6 +41,7 @@ const router = createBrowserRouter([{
     Component: HomePage
   }, {
     path: paths.newReport,
+    middleware: [authMiddleware],
     Component: FileReportLayout,
     children: [{
       index: true,
@@ -62,6 +65,7 @@ const router = createBrowserRouter([{
     Component: ReportDetail
   }, {
     path: paths.myAccountRoot,
+    middleware: [authMiddleware],
     Component: MyAccountLayout,
     children: [{
       index: true,
@@ -103,7 +107,7 @@ const router = createBrowserRouter([{
 function App() {
   return (
     <ReduxProvider store={appStore}>
-      <PersistGate loading={null} persistor={appPersistor}>
+      <PersistGate loading={null} persistor={appPersistor} onBeforeLift={() => appStore.dispatch(syncSessionThunk())}>
         <RouterProvider router={router} />
       </PersistGate>
     </ReduxProvider>

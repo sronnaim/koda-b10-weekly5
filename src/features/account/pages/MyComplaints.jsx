@@ -3,8 +3,7 @@ import StatusBadge from "../../../components/ui/StatusBadge"
 import { useSelector } from "react-redux"
 
 function MyComplaints() {
-  // const user = useOutletContext()
-  // const reports = useSelector(state => state.reports).filter(r => r.authorId === user.id)
+  const { user, token } = useOutletContext
 
   return (
     <div id="complaints">

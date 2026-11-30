@@ -6,10 +6,6 @@ export const ALERT_OPTIONS = Object.freeze({
   WEEKLY_DIGEST: "weekly-digest"
 })
 
-/**
- * @typedef {typeof USER_ROLES[keyof USER_ROLES]} UserRole
- */
-
 export const USER_ROLES = Object.freeze({
   ADMIN: 'admin',
   CITIZEN: 'citizen'
@@ -30,15 +26,7 @@ export const UserSchema = object({
   createdAt: number().required()
 })
 
-/** 
- * @typedef {import("yup").InferType<typeof UserSchema>} User
-*/
-
 export const CreateUserSchema = UserSchema.pick(['email', 'fullName', 'password', 'phone', 'nik'])
-
-/**
- * @typedef {import("yup").InferType<typeof CreateUserSchema>} CreateUser
- */
 
 export const UpdateProfileSchema = CreateUserSchema.pick(['email', 'fullName', 'nik', 'phone'])
 export const UpdateAlertsSchema = UserSchema.pick(['alerts'])
@@ -49,8 +37,22 @@ export const UpdatePasswordSchema = object({
   confirm: string().oneOf([ref('newPassword')], 'New password does not match').required('Confirm your new password')
 })
 
-export const UpdateUserSchema = UserSchema.pick(['alerts', 'fullName', 'phone'])
+/**
+ * @typedef {import("yup").InferType<typeof UpdateProfileSchema>} UpdateProfile
+ */
 
 /**
- * @typedef {import("yup").InferType<typeof UpdateUserSchema>} UpdateUser
+ * @typedef {typeof USER_ROLES[keyof USER_ROLES]} UserRole
+ */
+
+/** 
+ * @typedef {import("yup").InferType<typeof UserSchema>} User
+*/
+
+/**
+ * @typedef {import("yup").InferType<typeof CreateUserSchema>} CreateUser
+ */
+
+/**
+ * @typedef {Pick<User, 'id' | 'email' | 'fullName' | 'role' | 'createdAt'>} UserPublic
  */

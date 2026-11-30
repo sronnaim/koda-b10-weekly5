@@ -133,6 +133,7 @@ function MenuBtn(props) {
  */
 export default function Header({ authDialogRef }) {
   const user = useCurrentUser()
+  console.log(user)
   const modalRef = useRef(null)
 
   function handleSignIn() {
@@ -219,7 +220,7 @@ export default function Header({ authDialogRef }) {
             <div className="md:flex md:items-center gap-2">
               <span className='flex items-center my-2'>
                 {user && <NavLink to={paths.home} className="px-1! relative w-fit"><LuBell size={16} /><span className='absolute translate-x-2 -translate-y-2 w-1.5 h-1.5 rounded-full bg-primary flex' /></NavLink>}
-                {user ? <UserChip user={user} /> : <button
+                {user ? <UserChip /> : <button
                   className="flex justify-center items-center gap-2 py-2 px-3 rounded-full"
                   onClick={handleSignIn}
                 >

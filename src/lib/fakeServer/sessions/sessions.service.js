@@ -1,5 +1,6 @@
 import { FakeError } from "../error"
 import { findUserById } from "../users/users.repo"
+import { toUserSafe } from "../users/users.service"
 import { findSession, revokeSession } from "./sessions.repo"
 
 export async function logout(token) {
@@ -19,4 +20,8 @@ export async function requireUser(token) {
     throw new FakeError(400, 'Unknown user')
 
   return foundUser
+}
+
+export async function verifyToken(token) {
+  return toUserSafe(await requireUser(token))
 }
