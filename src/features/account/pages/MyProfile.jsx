@@ -4,24 +4,39 @@ import { useOutletContext } from "react-router"
 import { UpdateProfileSchema } from "../../users/schema/users.schema"
 import FieldError from "../../../components/ui/FieldError"
 import { updateProfile } from "../account.api"
+import { fileToDataUrl } from "../../../utils/fileToDataUrl"
+import { useEffect } from "react"
 
 
 function MyProfile() {
   const { user } = useOutletContext()
-  const { register, handleSubmit, formState: { errors } } = useForm({
+  const { register, handleSubmit, trigger, watch, formState: { errors } } = useForm({
     mode: 'onSubmit',
     resolver: yupResolver(UpdateProfileSchema)
   })
 
-  async function onSubmit(data) {
+  async function onSubmit({ avatar, ...rest }) {
     try {
-      await updateProfile(data)
+      const updates = { ...rest }
+      if (avatar)
+        updates.avatar = await fileToDataUrl(avatar)
+
+      await updateProfile(updates)
       window.alert('Profile Updated')
     } catch (err) {
       console.error(err)
       console.alert('Profile could not be saved')
     }
   }
+
+  const initial = user.fullName.split(' ').length > 1 ? user.fullName.split(' ').splice(0, 2).reduce((prev, c) => `${prev}${c[0]}`, '') : user.fullName[0]
+
+  const ava = watch('avatar')?.[0]
+  const url = ava && URL.createObjectURL(ava)
+
+  useEffect(() => () => url && URL.revokeObjectURL(url), [url])
+
+  const { onChange, ...avatar } = register('avatar')
 
   return (
     <div className="bg-surface-container rounded-2xl px-8 py-6 border border-outline md:max-w-160 mt-4"
@@ -33,16 +48,26 @@ function MyProfile() {
       <form className="flex flex-col gap-4 mt-4" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div>
           <label className="flex flex-wrap gap-4 items-center cursor-pointer">
-            <span
-              className="w-18 h-18 bg-success-container text-on-success-container border-2 border-on-success-container/35 rounded-full inline-flex items-center justify-center">FS</span>
+            {
+              url
+                ? <img src={url} alt="Avatar preview" className="h-18 w-18 rounded-full overflow-hidden object-cover" />
+                : user.avatar
+                  ? <img src={user.avatar} alt="Avatar preview" className="h-18 w-18 rounded-full overflow-hidden object-cover" />
+                  : <span
+                    className="w-18 h-18 bg-success-container text-on-success-container border-2 border-on-success-container/35 rounded-full inline-flex items-center justify-center uppercase">{initial}</span>
+            }
             <span className="flex flex-col text-xs gap-1">
               <span className="font-semibold text-secondary">Profile photo</span>
               <span className="text-on-surface-low">JPG, PNG, or WebP. Square images work best.</span>
               <span className="text-secondary px-4 py-2 border border-outline w-fit rounded-full">Upload
                 photo</span>
-              <input type="file" name="profile-img" className="hidden" />
+              <input type="file" className="hidden" multiple={false} {...avatar} onChange={(e) => {
+                onChange(e)
+                trigger('avatar')
+              }} />
             </span>
           </label>
+          <FieldError error={errors.avatar} />
         </div>
         <div>
           <label className="border-t border-outline font-mono pt-4 uppercase text-xs flex flex-col font-medium">

@@ -21,7 +21,8 @@ function UserChip() {
 
   const [expanded, setExpanded] = useState(false)
 
-  const initial = user.fullName.split(' ').length > 1 ? user.fullName.split(' ').splice(0, 2).reduce((prev, c) => `${prev}${c[0]}`, '').toUpperCase() : user.fullName[0].toUpperCase()
+  const initial = user.fullName.split(' ').length > 1 ? user.fullName.split(' ').splice(0, 2).reduce((prev, c) => `${prev}${c[0]}`, '') : user.fullName[0]
+  const ava = user.avatar
 
   function handleExpand() {
     setExpanded(!expanded)
@@ -47,7 +48,10 @@ function UserChip() {
   return (
     <div className='relative' onBlur={handleBlur}>
       <button className='text-2xs flex justify-between gap-2 items-center px-1.5 py-0.5 border border-outline rounded-full' onClick={handleExpand}>
-        <span className='w-6 h-6 flex items-center justify-center row-span-2 bg-success-container text-on-success-container border border-on-succes-container/25 rounded-full font-semibold'>{initial}</span>
+        {ava
+          ? <img src={ava} alt="Profile image preview" className="h-6 w-6 rounded-full object-cover overflow-hidden" />
+          : <span className='w-6 h-6 flex items-center justify-center row-span-2 bg-success-container text-on-success-container border border-on-succes-container/25 rounded-full font-semibold uppercase'>{initial}</span>
+        }
         <span className='flex flex-col items-start justify-center'>
           <span className='font-semibold text-secondary'>{user.fullName}</span>
           <span className='capitalize text-primary font-mono text-start'>{user.role}</span>

@@ -152,7 +152,7 @@ function Report() {
               </hgroup>
               <span className="flex text-xs flex-wrap font-semibold gap-1">{report.author.fullName}<time
                 className="font-mono text-on-surface-low font-normal"
-                datetime={fromUnixTime(report.createdAt).toISOString()}>· {format(fromUnixTime(report.createdAt), 'MMM d, h:mm a')}</time></span>
+                dateTime={fromUnixTime(report.createdAt).toISOString()}>· {format(fromUnixTime(report.createdAt), 'MMM d, h:mm a')}</time></span>
               <span className="text-xs my-2 border border-outline p-4 rounded-2xl">Citizen attached evidences.</span>
             </li>
             <li className="grid grid-cols-[auto_1fr] grid-rows-[auto_auto_auto]">
@@ -172,7 +172,7 @@ function Report() {
                   Received
                 </span>
               </hgroup>
-              <span className="flex text-xs flex-wrap font-semibold gap-1">WargaReport Civic Router <time datetime="2026-11-06"
+              <span className="flex text-xs flex-wrap font-semibold gap-1">WargaReport Civic Router <time dateTime="2026-11-06"
                 className="font-mono text-on-surface-low font-normal">· Nov
                 6, 05:12 PM GMT+7</time></span>
               <span className="text-xs my-2 border border-outline p-4 rounded-2xl">Priority: High. Clean water conservation
@@ -194,7 +194,7 @@ function Report() {
                   In review
                 </span>
               </hgroup>
-              <span className="flex text-xs flex-wrap font-semibold gap-1">Hendra Kurniawan <time datetime="2026-11-06"
+              <span className="flex text-xs flex-wrap font-semibold gap-1">Hendra Kurniawan <time dateTime="2026-11-06"
                 className="font-mono text-on-surface-low font-normal">· Nov
                 6, 06:39 PM GMT+7</time></span>
               <span className="text-xs my-2 border border-outline p-4 rounded-2xl">Dispatched secondary valve isolation
