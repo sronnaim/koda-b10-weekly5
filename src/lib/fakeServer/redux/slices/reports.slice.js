@@ -21,4 +21,6 @@ export const {
   selectTotal: selectReportsTotal
 } = reportsAdapter.getSelectors(state => state.reports)
 
+export const selectReportByUserId = (state, userId) => selectAllReports(state).filter(r => r.authorId === userId)
+
 export default reportsSlice.reducer

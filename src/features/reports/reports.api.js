@@ -1,5 +1,5 @@
 import { FakeError } from "../../lib/fakeServer/error";
-import { fileAReport, getReport } from "../../lib/fakeServer/reports/reports.service";
+import { fileAReport, getReport, getReportsByToken } from "../../lib/fakeServer/reports/reports.service";
 
 /**
  * @param {import("../../schemas/report").CreateReport} reportData 
@@ -18,4 +18,8 @@ export async function getReportById(id) {
     throw new FakeError(404, 'Report could not be found')
 
   return foundReport
+}
+
+export async function getCurrentUserReport(token) {
+  return await getReportsByToken(token)
 }

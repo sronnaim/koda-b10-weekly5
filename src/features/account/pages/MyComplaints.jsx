@@ -1,13 +1,16 @@
 import { useOutletContext } from "react-router"
 import StatusBadge from "../../../components/ui/StatusBadge"
-import { useSelector } from "react-redux"
+import { format, fromUnixTime } from "date-fns"
+import { useAsync } from "../../../hooks/useAsync"
+import { getCurrentUserReport } from "../../reports/reports.api"
 
 function MyComplaints() {
-  const { user, token } = useOutletContext
+  const { token } = useOutletContext()
+  const [reports] = useAsync(async () => await getCurrentUserReport(token), {}, [token])
 
   return (
     <div id="complaints">
-      {/* {reports && reports.length > 0
+      {reports && reports.length > 0
         ? <>
           <span className="text-xs flex justify-between items-center my-8">
             <h2 className="font-mono uppercase text-on-surface-low">Your Tracked Record (2)</h2>
@@ -46,7 +49,7 @@ function MyComplaints() {
                       <StatusBadge status={report.status} />
                     </td>
                     <td className="font-mono">{report.status}</td>
-                    <td className="font-mono text-on-surface-low">{moment(report).format('MMM D')}</td>
+                    <td className="font-mono text-on-surface-low">{format(fromUnixTime(report.createdAt), 'MMM d')}</td>
                   </tr>
                 ))}
               </tbody>
@@ -56,7 +59,7 @@ function MyComplaints() {
         : <span className="text-xs flex justify-between items-center my-8">
           <h2 className="font-mono uppercase text-on-surface-low">You have not filed any report</h2>
         </span>
-      } */}
+      }
     </div>
   )
 }

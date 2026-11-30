@@ -1,8 +1,9 @@
 import { NavLink, Outlet } from "react-router"
-import { useCurrentUser } from "../../session/session.hooks"
+import { useCurrentUser, useSessionToken } from "../../session/session.hooks"
 
 function Account() {
   const user = useCurrentUser()
+  const token = useSessionToken()
 
   return (
     <main className="max-w-272 mt-10 md:mt-16 container grow mx-auto px-4">
@@ -32,7 +33,7 @@ function Account() {
             </li>
           </ul>
         </div>
-        <Outlet context={{ user }} />
+        <Outlet context={{ user, token }} />
       </div>
     </main>
   )

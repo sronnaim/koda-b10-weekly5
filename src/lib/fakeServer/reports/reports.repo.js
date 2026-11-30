@@ -1,7 +1,7 @@
 import { getUnixTime } from "date-fns";
 import { generateId } from "../../../utils/generateReportId";
 import { fakeReady } from "../redux/ready";
-import { reportsActions, selectReportById } from "../redux/slices/reports.slice";
+import { reportsActions, selectReportById, selectReportByUserId } from "../redux/slices/reports.slice";
 import { fakeStore } from "../redux/store";
 
 /**
@@ -38,4 +38,9 @@ export async function createReport(data) {
 export async function getReportById(id) {
   await fakeReady
   return selectReportById(fakeStore.getState(), id)
+}
+
+export async function getReportsByUserId(userId) {
+  await fakeReady
+  return selectReportByUserId(fakeStore.getState(), userId)
 }
