@@ -133,7 +133,6 @@ function MenuBtn(props) {
  */
 export default function Header({ authDialogRef }) {
   const user = useCurrentUser()
-  console.log(user)
   const modalRef = useRef(null)
 
   function handleSignIn() {

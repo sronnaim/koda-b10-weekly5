@@ -42,6 +42,10 @@ export const UpdatePasswordSchema = object({
  */
 
 /**
+ * @typedef {typeof ALERT_OPTIONS[keyof ALERT_OPTIONS]} AlertOption
+ */
+
+/**
  * @typedef {typeof USER_ROLES[keyof USER_ROLES]} UserRole
  */
 

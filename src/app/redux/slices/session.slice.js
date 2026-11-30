@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { authenticate, updateProfileWithToken } from "../../../lib/fakeServer/users/users.service";
+import { authenticate, updatePassword, updateProfileWithToken } from "../../../lib/fakeServer/users/users.service";
 import { logout } from "../../../lib/fakeServer/sessions/sessions.service";
 import { verifyToken } from "../../../features/session/session.api";
 
@@ -9,10 +9,7 @@ export const loginThunk = createAsyncThunk(
     try {
       return await authenticate(payload.email, payload.password)
     } catch (err) {
-      return rejectWithValue({
-        status: err.status,
-        message: err.message
-      })
+      return rejectWithValue({ status: err.status ?? 500, message: err.message })
     }
   }
 )
@@ -23,10 +20,7 @@ export const logoutThunk = createAsyncThunk(
     try {
       await logout(payload.token)
     } catch (err) {
-      return rejectWithValue({
-        status: err.status,
-        message: err.message
-      })
+      return rejectWithValue({ status: err.status ?? 500, message: err.message })
     }
   }
 )
@@ -40,10 +34,7 @@ export const syncSessionThunk = createAsyncThunk(
 
       return await verifyToken(token)
     } catch (err) {
-      return rejectWithValue({
-        status: err.status,
-        message: err.message
-      })
+      return rejectWithValue({ status: err.status ?? 500, message: err.message })
     }
   }
 )
@@ -53,6 +44,17 @@ export const updateProfileThunk = createAsyncThunk(
   async (update, { getState, rejectWithValue }) => {
     try {
       return await updateProfileWithToken(selectToken(getState()), update)
+    } catch (err) {
+      return rejectWithValue({ status: err.status ?? 500, message: err.message })
+    }
+  }
+)
+
+export const updatePasswordThunk = createAsyncThunk(
+  'session/updatePassword',
+  async (update, { getState, rejectWithValue }) => {
+    try {
+      return await updatePassword(selectToken(getState()), update.currentPassword, update.newPassword)
     } catch (err) {
       return rejectWithValue({ status: err.status ?? 500, message: err.message })
     }
@@ -124,9 +126,17 @@ export const sessionSlice = createSlice({
             user: payload,
           }
         },
-        rejected() {
+        rejected(state, { payload }) {
+          if (payload.status === 401)
+            return {
+              ...initialState,
+              error: payload,
+              status: 'failed'
+            }
+
           return {
-            ...initialState,
+            ...state,
+            error: payload,
             status: 'failed'
           }
         }
@@ -136,6 +146,22 @@ export const sessionSlice = createSlice({
           return {
             ...state,
             user: payload
+          }
+        }
+      })
+      .addAsyncThunk(updatePasswordThunk, {
+        rejected(state, { payload }) {
+          if (payload.status === 401)
+            return {
+              ...initialState,
+              error: payload,
+              status: 'failed'
+            }
+
+          return {
+            ...state,
+            error: payload,
+            status: 'failed'
           }
         }
       })

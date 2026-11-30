@@ -1,21 +1,27 @@
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useForm } from 'react-hook-form'
-import { useDispatch } from 'react-redux'
-import { useOutletContext } from 'react-router'
 import { UpdatePasswordSchema } from '../../users/schema/users.schema'
 import PasswordField from '../../../components/PasswordField'
 import FieldError from '../../../components/ui/FieldError'
+import { updatePassword } from '../account.api'
 
 
 function MySecurity() {
-  const { user, token } = useOutletContext()
-
-  const { register, handleSubmit, setError, formState: { errors } } = useForm({
+  const { register, handleSubmit, setError, reset, formState: { errors } } = useForm({
     resolver: yupResolver(UpdatePasswordSchema)
   })
 
-  function onSubmit(data) {
-    window.alert('Password updated!')
+  async function onSubmit(data) {
+    try {
+      await updatePassword(data.currentPassword, data.newPassword)
+      window.alert('Password updated!')
+      reset()
+    } catch (err) {
+      if (err.status === 403)
+        return setError('currentPassword', { message: 'Invalid password' })
+
+      setError('form', { message: 'Password could not be updated, try again later.' })
+    }
   }
 
   return (
@@ -27,8 +33,8 @@ function MySecurity() {
         <p className="text-xs">Change the password used to sign in to your WargaReport account.</p>
       </hgroup>
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
-        <PasswordField label='Current Password' placeholder="Current password" {...register('current')}>
-          <FieldError error={errors.current} />
+        <PasswordField label='Current Password' placeholder="Current password" {...register('currentPassword')}>
+          <FieldError error={errors.currentPassword} />
         </PasswordField>
         <PasswordField label='New Password' placeholder="At least 8 characters" {...register('newPassword')}>
           <FieldError error={errors.newPassword} />
@@ -39,6 +45,7 @@ function MySecurity() {
         <button type="submit"
           className="w-fit font-semibold px-4 py-2 bg-primary mt-2 text-on-primary rounded-full">Update
           password</button>
+        <FieldError error={errors.form} />
       </form>
     </div>
   )

@@ -3,6 +3,7 @@ import { useOutletContext } from "react-router"
 import { yupResolver } from "@hookform/resolvers/yup"
 import { ALERT_OPTIONS, UpdateAlertsSchema } from "../../users/schema/users.schema"
 import FieldError from "../../../components/ui/FieldError"
+import { updateProfile } from "../account.api"
 
 function MyAlerts() {
   const { user } = useOutletContext()
@@ -12,7 +13,11 @@ function MyAlerts() {
     defaultValues: { alerts: user.alerts }
   })
 
-  function onSubmit(data) {
+  async function onSubmit(data) {
+    await updateProfile({
+      ...user,
+      ...data
+    })
     window.alert('Preferences updated')
   }
 

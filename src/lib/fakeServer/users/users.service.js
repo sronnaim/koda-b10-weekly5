@@ -104,7 +104,7 @@ export async function updateProfileWithToken(token, update) {
     ...update
   }
 
-  await updateUser(updatedUser)
+  await updateUser(currentUser.id, updatedUser)
 
   return toUserSafe(updatedUser)
 }
@@ -136,4 +136,15 @@ export async function deleteUserWithToken(token) {
 export async function getCurrentUser(token) {
   const user = await requireUser(token)
   return toUserSafe(user)
+}
+
+export async function updatePassword(token, currentPassword, newPassword) {
+  const user = await requireUser(token)
+  if (user.password !== currentPassword)
+    throw new FakeError(403, 'Unauthorized')
+
+  return await updateUser(user.id, {
+    ...user,
+    password: newPassword
+  })
 }

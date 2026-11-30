@@ -16,8 +16,10 @@ function MyProfile() {
   async function onSubmit(data) {
     try {
       await updateProfile(data)
+      window.alert('Profile Updated')
     } catch (err) {
-      console.log(err)
+      console.error(err)
+      console.alert('Profile could not be saved')
     }
   }
 

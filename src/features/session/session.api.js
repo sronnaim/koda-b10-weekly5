@@ -16,13 +16,5 @@ export async function logout(token) {
 }
 
 export async function verifyToken(token) {
-  const currentUser = await verify(token)
-
-  return {
-    id: currentUser.id,
-    email: currentUser.email,
-    fullName: currentUser.fullName,
-    phone: currentUser.phone,
-    role: currentUser.role
-  }
+  return await verify(token)
 }
