@@ -1,9 +1,11 @@
 import { LuBuilding, LuDroplets, LuMap, LuMenu, LuSearch, LuSun, LuTrash2, LuTrees, LuTriangleAlert, LuVolume2 } from "react-icons/lu"
 import FeedListItem from "../components/FeedListItem"
-import { useSelector } from "react-redux"
+import { getLatestReports } from "../../reports/reports.api"
+import useAsync from "../../../hooks/useAsync"
 
 export default function Feed() {
-  // const reports = useSelector(state => state.reports)
+  const { value: reports } = useAsync(async () => await getLatestReports())
+
   return (
     <main className="max-w-272 container grow mx-auto px-4 mt-10 md:mt-16">
       <div>
@@ -137,7 +139,7 @@ export default function Feed() {
           </form>
         </search>
         <ol className="bg-surface-container rounded-2xl overflow-hidden border border-outline mt-6 grid">
-          {/* {reports && reports.length > 0 && reports.map(r => <FeedListItem key={`r-${r.id}`} report={r} />)} */}
+          {reports && reports.length > 0 && reports.map(r => <FeedListItem key={`r-${r.id}`} report={r} />)}
         </ol>
       </div>
     </main >

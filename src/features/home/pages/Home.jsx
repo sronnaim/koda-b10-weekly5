@@ -1,11 +1,13 @@
 import { Link } from 'react-router'
 import { LuArrowRight, LuCamera } from 'react-icons/lu'
 import HomeFeed from '../components/HomeFeed'
-import { useSelector } from 'react-redux'
 import { paths } from '../../../app/paths'
+import { getLatestReports } from '../../reports/reports.api'
+import useAsync from '../../../hooks/useAsync'
 
 function Home() {
-  // const reports = useSelector(state => state.reports)
+  const { value: reports } = useAsync(async () => getLatestReports())
+
   return (
     <main className="max-w-272 container grow mx-auto px-4">
       <section className="flex flex-col gap-6">
@@ -85,7 +87,7 @@ function Home() {
           </li>
         </ol>
       </section>
-      {/* <HomeFeed reports={reports} /> */}
+      <HomeFeed reports={reports} />
     </main>
   )
 }

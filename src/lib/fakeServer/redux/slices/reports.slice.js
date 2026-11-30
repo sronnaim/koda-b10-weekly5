@@ -1,6 +1,10 @@
 import { createEntityAdapter, createSlice } from "@reduxjs/toolkit";
 
-export const reportsAdapter = createEntityAdapter()
+export const reportsAdapter = createEntityAdapter({
+  sortComparer(a, b) {
+    return b.createdAt - a.createdAt
+  }
+})
 
 export const reportsSlice = createSlice({
   name: 'reports',
@@ -22,5 +26,4 @@ export const {
 } = reportsAdapter.getSelectors(state => state.reports)
 
 export const selectReportByUserId = (state, userId) => selectAllReports(state).filter(r => r.authorId === userId)
-
 export default reportsSlice.reducer

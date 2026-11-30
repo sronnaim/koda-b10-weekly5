@@ -5,7 +5,7 @@ import { REPORT_CATEGORIES } from '../../../schemas/report'
 import { paths } from '../../../app/paths'
 import { format, fromUnixTime } from 'date-fns'
 import { getReportById } from '../reports.api'
-import { useAsync } from '../../../hooks/useAsync'
+import useAsync from '../../../hooks/useAsync'
 
 const HEADINGS = {
   404: 'Report could not be found',
@@ -15,7 +15,7 @@ const HEADINGS = {
 function Report() {
   const { id } = useParams()
 
-  const [report, loading, error] = useAsync(() => getReportById(id), {}, [id])
+  const { error, loading, value: report } = useAsync(async () => await getReportById(id), [id])
 
   if (loading)
     return <main>Loading...</main>

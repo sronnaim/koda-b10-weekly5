@@ -2,7 +2,7 @@ import { REPORT_STATUSES } from "../../../schemas/report";
 import { FakeError } from "../error";
 import { requireUser } from "../sessions/sessions.service";
 import { getUserPublic } from "../users/users.service";
-import { createReport, getReportById, getReportsByUserId } from "./reports.repo";
+import { createReport, getAllReports, getReportById, getReportsByUserId } from "./reports.repo";
 
 /**
  * @param {string} token 
@@ -42,4 +42,8 @@ export async function getReport(id) {
 export async function getReportsByToken(token) {
   const user = await requireUser(token)
   return await getReportsByUserId(user.id)
+}
+
+export async function getReports() {
+  return await getAllReports()
 }

@@ -1,12 +1,12 @@
 import { useOutletContext } from "react-router"
 import StatusBadge from "../../../components/ui/StatusBadge"
 import { format, fromUnixTime } from "date-fns"
-import { useAsync } from "../../../hooks/useAsync"
 import { getCurrentUserReport } from "../../reports/reports.api"
+import useAsync from "../../../hooks/useAsync"
 
 function MyComplaints() {
   const { token } = useOutletContext()
-  const [reports] = useAsync(async () => await getCurrentUserReport(token), {}, [token])
+  const { value: reports } = useAsync(async () => await getCurrentUserReport(token), [token])
 
   return (
     <div id="complaints">
