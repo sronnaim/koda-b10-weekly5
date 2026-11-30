@@ -1,5 +1,7 @@
 export const paths = Object.freeze({
   home: '/',
+  login: '/login',
+  register: '/register',
   reportDetail: '/report/:id',
   newReport: '/report/new',
   newReportLocation: '/report/new/location',

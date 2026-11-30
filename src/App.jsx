@@ -30,6 +30,9 @@ import TrackPage from './features/track/pages/Track'
 import ReceiptPage from './features/receipt/pages/Receipt'
 import HelpPage from './features/help/pages/Help'
 import AdminPage from './features/admin/pages/Admin'
+import LoginPage from './features/login/pages/Login'
+import RegisterPage from './features/register/pages/Register'
+
 import { appPersistor, appStore } from './app/redux/store'
 import { authMiddleware } from './app/middlewares'
 import { syncSessionThunk } from './app/redux/slices/session.slice'
@@ -102,6 +105,12 @@ const router = createBrowserRouter([{
     path: paths.admin,
     Component: AdminPage
   }]
+}, {
+  path: paths.login,
+  Component: LoginPage
+}, {
+  path: paths.register,
+  Component: RegisterPage
 }])
 
 function App() {

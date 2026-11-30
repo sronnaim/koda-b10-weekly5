@@ -10,7 +10,7 @@ export async function authMiddleware() {
     await appStore.dispatch(syncSessionThunk()).unwrap()
   } catch (err) {
     if (err.status === 401)
-      throw redirect(paths.home)
+      throw redirect(paths.login)
 
     throw err
   }
