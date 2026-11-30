@@ -12,14 +12,14 @@ const searchSchema = object({
 
 export default function Track() {
   const navigate = useNavigate()
-  // const { register, handleSubmit, formState: { errors } } = useForm({ resolver: yupResolver(searchSchema) })
+  const { register, handleSubmit, formState: { errors } } = useForm({ resolver: yupResolver(searchSchema) })
 
-  // function onSubmit(data) {
-  //   navigate(`/report/${data.q}`)
-  // }
+  function onSubmit(data) {
+    navigate(`/report/${data.q}`)
+  }
   return (
     <main className="mx-auto container max-w-272 grow px-4 mt-10 md:mt-16">
-      <div className="grid md:grid-cols-[auto_1fr] gap-4 md:gap-8 mx-auto items-start">
+      <div className="grid lg:grid-cols-[auto_1fr] gap-8 mx-auto items-start">
         <div className=" flex flex-col max-w-150 gap-6 p-8 rounded-2xl bg-surface-container border border-outline">
           <div>
             <hgroup
@@ -33,7 +33,7 @@ export default function Track() {
               and official replies.
             </p>
           </div>
-          {/* <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
+          <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
             <label className="font-mono uppercase text-xs flex flex-col font-medium">
               Complaint Reference ID *
               <input type="text" className="border p-3 mt-2 border-outline rounded-xl"
@@ -51,7 +51,7 @@ export default function Track() {
               Lookup report status
               <LuArrowRight />
             </button>
-          </form> */}
+          </form>
           <p className="flex flex-wrap gap-1 border-t border-outline pt-4 text-xs text-on-surface-low">
             Try a sample record:
             <Link href="/report1.html" className="font-semibold font-mono text-primary">CMP-2026-8841</Link>
@@ -59,7 +59,7 @@ export default function Track() {
             <Link href="/report3.html" className="font-semibold font-mono text-primary">CMP-2026-8794 (Resolved)</Link>
           </p>
         </div>
-        <aside className="grid grid-cols-[auto_1fr] gap-4 text-xs max-w-150 md:max-w-none">
+        <aside className="grid grid-cols-[auto_1fr] gap-4 text-xs max-w-150 lg:max-w-none">
           <VscQuestion className="text-on-surface-low row-span-2" />
           <p>
             Your tracking ID was displayed on your confirmation receipt and
