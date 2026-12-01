@@ -1,5 +1,5 @@
 import { fakeReady } from "../redux/ready"
-import { evidencesActions, selectAllReportEvidences, selectEvidenceById } from "../redux/slices/evidences.slice"
+import { evidencesActions, selectAllEvidences, selectAllReportEvidences, selectEvidenceById } from "../redux/slices/evidences.slice"
 import { fakeStore } from "../redux/store"
 
 export async function findEvidenceById(id) {
@@ -20,4 +20,9 @@ export async function addEvidences(evidences) {
 export async function getEvidencesByReportId(reportId) {
   await fakeReady
   return selectAllReportEvidences(fakeStore.getState(), reportId)
+}
+
+export async function getAllEvidences() {
+  await fakeReady
+  return selectAllEvidences(fakeStore.getState())
 }

@@ -3,7 +3,7 @@ import { storage } from "../../redux-persist/localStorage.storage";
 import fakeUsersReducer from './slices/users.slice'
 import fakeSessionsReducer from './slices/sessions.slice'
 import fakeReportsReducer from './slices/reports.slice'
-import fakeEvidencesReducer from './slices/reports.slice'
+import fakeEvidencesReducer from './slices/evidences.slice'
 import persistReducer from "redux-persist/es/persistReducer";
 import { FLUSH, PAUSE, PERSIST, persistStore, PURGE, REGISTER, REHYDRATE } from "redux-persist";
 

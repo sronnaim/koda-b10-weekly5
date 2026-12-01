@@ -4,8 +4,8 @@ import StatusBadge from '../../../components/ui/StatusBadge'
 import { REPORT_CATEGORIES } from '../schema/report.schema'
 import { paths } from '../../../app/paths'
 import { format, fromUnixTime } from 'date-fns'
-import { getReportById } from '../reports.api'
 import useAsync from '../../../hooks/useAsync'
+import { getReportDetailById } from '../reports.api'
 
 const HEADINGS = {
   404: 'Report could not be found',
@@ -15,13 +15,12 @@ const HEADINGS = {
 function Report() {
   const { id } = useParams()
 
-  const { error, loading, value: report } = useAsync(async () => await getReportById(id), [id])
-
-  console.log(report)
+  const { error, loading, value: report } = useAsync(async () => await getReportDetailById(id), [id])
 
   if (loading)
     return <main>Loading...</main>
-  else if (error)
+
+  if (error)
     return (
       <main className="mx-auto max-w-272 grow px-4 mt-16 text-center">
         <h1 className="font-serif text-xl text-secondary font-semibold">{HEADINGS[error.status]}</h1>
@@ -31,7 +30,8 @@ function Report() {
         <Link to={paths.feed} className="inline-block mt-4 text-primary text-sm">Back to live feed</Link>
       </main>
     )
-  else return (
+
+  return (
     <main className="max-w-272 mx-auto px-4">
       <div className="mt-10 md:mt-16 grid md:grid-cols-[1fr_auto] gap-6">
         <span className="flex justify-between items-center w-full md:col-span-2">
@@ -88,46 +88,37 @@ function Report() {
             <h2 className="font-serif text-secondary text-xl font-bold">
               Evidence on File
             </h2>
-            <p className="text-on-surface-low text-xs">2 attachments (tap to expand)</p>
+            <p className="text-on-surface-low text-xs">{
+              report.evidences.length > 0
+                ? `${report.evidences.length} attachments (tap to expand)`
+                : `No evidences provided`
+            }</p>
           </hgroup>
-          <ul
-            className="grid gap-4 md:grid-cols-2 *:bg-surface-container *:rounded-2xl *:flex *:flex-col *:overflow-hidden *:border *:border-outline">
-            <li>
-              <Link to="/placehold.jpg">
-                <div className="h-fit w-full">
-                  <img className="w-full aspect-[1.78/1] object-cover" src="/placehold.jpg"
-                    alt="Evidence 1" />
-                </div>
-                <div className="p-3 flex flex-col gap-1">
-                  <span>
-                    <h3 className="text-xs text-secondary font-semibold">placehold.jpg</h3>
-                  </span>
-                  <span className="text-2xs">
-                    IMAGE · 2.4 MB
-                  </span>
-                  <span className="truncate text-xs">Photographed live on-site by resident camera.</span>
-                </div>
-              </Link>
-            </li>
-            <li>
-              <a href="assets/evd2.mp4">
-                <div className='w-full h-fit'>
-                  <video controls className="w-full aspect-[1.78/1] object-cover">
-                    <source src="/assets/evd2.mp4" type="video/mp4" />
-                  </video>
-                </div>
-                <div className="p-3 flex flex-col gap-1">
-                  <span>
-                    <h3 className="text-xs text-secondary font-semibold">quick_site_clip.mp4</h3>
-                  </span>
-                  <span className="text-2xs">
-                    AUDIO · 4.8 MB
-                  </span>
-                  <span className="truncate text-xs">12-second horizontal pan of incident.</span>
-                </div>
-              </a>
-            </li>
-          </ul>
+          {
+            report.evidences.length > 0
+            && <ul
+              className="grid gap-4 md:grid-cols-2 *:bg-surface-container *:rounded-2xl *:flex *:flex-col *:overflow-hidden *:border *:border-outline">
+              {report.evidences.map(e =>
+                <li key={e.id}>
+                  <Link to={e.url}>
+                    <div className="h-fit w-full">
+                      <img className="w-full aspect-[1.78/1] object-cover" src={e.url}
+                        alt={e.fileName} />
+                    </div>
+                    <div className="p-3 flex flex-col gap-1">
+                      <span>
+                        <h3 className="text-xs text-secondary font-semibold">{e.fileName}</h3>
+                      </span>
+                      <span className="text-2xs uppercase">
+                        {`${e.type} · ${(e.size / (1024 * 1024)).toFixed(2)} MB`}
+                      </span>
+                      {/* <span className="truncate text-xs">Photographed live on-site by resident camera.</span> */}
+                    </div>
+                  </Link>
+                </li>
+              )}
+            </ul>
+          }
           <hgroup>
             <h2 className="font-serif text-secondary text-xl font-bold">Action History</h2>
             <p className="text-on-surface-low text-xs">Chronological updates from intake router and field teams</p>
@@ -223,9 +214,7 @@ function Report() {
               <li>
                 <h3>Location</h3>
                 <p>
-                  <span>{report.address}
-                  </span>
-                  <span>{report.area}</span>
+                  {`${report.address} · ${report.area}`}
                 </p>
               </li>
               <li>

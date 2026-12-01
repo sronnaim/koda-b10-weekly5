@@ -1,7 +1,7 @@
 import { getUnixTime } from "date-fns"
 import { FakeError } from "../error"
 import { requireUser } from "../sessions/sessions.service"
-import { addEvidences, getEvidencesByReportId } from "./evidences.repo"
+import { addEvidences } from "./evidences.repo"
 
 /**
  * @param {string} token 
@@ -35,12 +35,4 @@ export async function addReportEvidences(token, reportId, files) {
 
 function generateUrl(evidenceId, sizeString) {
   return `https://picsum.photos/seed/${evidenceId}/${sizeString}`
-}
-
-/**
- * @param {string} reportId 
- * @returns {Promise<import("../../../features/evidences/schema/evidence.schema").Evidence[]>}
- */
-export async function getReportEvidences(reportId) {
-  return await getEvidencesByReportId(reportId)
 }

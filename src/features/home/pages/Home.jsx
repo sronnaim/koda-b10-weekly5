@@ -6,7 +6,7 @@ import { getLatestReports } from '../../reports/reports.api'
 import useAsync from '../../../hooks/useAsync'
 
 function Home() {
-  const { value: reports } = useAsync(async () => getLatestReports())
+  const { value: reports } = useAsync(async () => await getLatestReports())
 
   return (
     <main className="max-w-272 container grow mx-auto px-4">

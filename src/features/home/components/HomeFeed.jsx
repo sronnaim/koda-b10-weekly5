@@ -14,10 +14,11 @@ import { paths } from '../../../app/paths'
  * @returns 
  */
 function Card({ report }) {
+  console.log(report)
   return (
     <li className='w-full'>
       <div>
-        <img src="/placehold.jpg" />
+        <img src={report.evidences[0].url || '/placehold.jpg'} alt='Report thumbnail' />
       </div>
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">

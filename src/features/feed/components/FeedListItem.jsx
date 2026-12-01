@@ -21,7 +21,7 @@ function FeedListItem({ report }) {
   return (
     <li className="flex items-center gap-4 p-4">
       <div className="max-w-19 aspect-square rounded-xl overflow-hidden *:aspect-square *:object-cover">
-        <img src="/placehold.jpg" />
+        <img src={report.evidences[0].url || '/placehold.jpg'} alt='Report thumbnail' />
       </div>
       <div className="flex flex-col gap-2 grow">
         <div className="flex flex-wrap items-center gap-1">
@@ -62,7 +62,7 @@ function FeedListItem({ report }) {
             </button>
             <span className="flex items-center gap-1">
               <LuFileText />
-              <span>x proofs</span>
+              <span>{report.evidences && report.evidences.length > 0 ? `${report.evidences.length} proof${report.evidences.length > 1 ? 's' : ''}` : 'No proof provided'}</span>
             </span>
             <span>{format(fromUnixTime(report.createdAt), 'MMM E')}</span>
             <Link to={generatePath(paths.reportDetail, { id: report.id })} className="text-primary font-semibold font-sans">Track

@@ -35,7 +35,7 @@ export async function createReport(data) {
  * @param {string} id 
  * @returns {Promise<import("../../../features/reports/schema/report.schema").Report>}
  */
-export async function getReportById(id) {
+export async function findReportById(id) {
   await fakeReady
   return selectReportById(fakeStore.getState(), id)
 }

@@ -1,9 +1,10 @@
 import { REPORT_STATUSES } from "../../../features/reports/schema/report.schema";
 import { FakeError } from "../error";
+import { getAllEvidences, getEvidencesByReportId } from "../evidences/evidences.repo";
 import { addReportEvidences } from "../evidences/evidences.service";
 import { requireUser } from "../sessions/sessions.service";
 import { getUserPublic } from "../users/users.service";
-import { createReport, deleteReport, getAllReports, getReportById, getReportsByUserId } from "./reports.repo";
+import { createReport, deleteReport, getAllReports, findReportById, getReportsByUserId } from "./reports.repo";
 
 /**
  * @param {string} token 
@@ -31,10 +32,12 @@ export async function fileAReport(token, { evidences, ...reportData }) {
 /**
  * @param {string} id 
  */
-export async function getReport(id) {
-  const foundReport = await getReportById(id)
+export async function getReportById(id) {
+  const foundReport = await findReportById(id)
 
   if (!foundReport) throw new FakeError(404, 'Report could not be found')
+
+  const evidences = await getEvidencesByReportId(foundReport.id)
 
   const foundAuthor = foundReport.asAnon
     ? null
@@ -44,6 +47,7 @@ export async function getReport(id) {
 
   return {
     ...report,
+    evidences,
     author: foundAuthor ? foundAuthor : null,
   }
 }
@@ -54,5 +58,13 @@ export async function getReportsByToken(token) {
 }
 
 export async function getReports() {
-  return await getAllReports()
+  const [reports, evidences] = await Promise.all([getAllReports(), getAllEvidences()])
+
+  const byReport = {}
+  for (const e of evidences)
+    (byReport[e.reportId] ??= []).push({
+      ...e,
+    })
+
+  return reports.map(r => ({ ...r, evidences: byReport[r.id] ?? [] }))
 }
