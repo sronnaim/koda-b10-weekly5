@@ -1,6 +1,9 @@
 import { LuBuilding, LuDroplet, LuSun, LuTrash2, LuTriangleAlert, LuVolume2 } from 'react-icons/lu'
 import { array, boolean, mixed, number, object, string } from 'yup'
-import { paths } from '../app/paths'
+import { paths } from '../../../app/paths'
+import { EvidenceSchema } from '../../evidences/schema/evidence.schema'
+
+const EVIDENCE_MAX_SIZE = 10 * 1024 * 1024
 
 export const REPORT_CATEGORIES = {
   'cat-1': {
@@ -85,15 +88,10 @@ export const ReportSchema = object({
   address: string().trim().min(5, 'Be more specific').required('Address or landmark required'),
 
   evidences: array()
-    .transform((value, original) =>
-      original instanceof FileList ? Array.from(original) : value
-    )
-    .of(
-      mixed()
-        .test('is-file', f => f instanceof File)
-    )
-    .max(2, "You can attach up to only 2 evidences")
-    .default([]),
+    .ensure()
+    .of(EvidenceSchema)
+    .min(1)
+    .max(2),
 
   title: string().trim().min(5, 'Title too short').max(100, 'Max 100 characters').required('Title required'),
   details: string()
@@ -125,11 +123,24 @@ export const ReportSchema = object({
   authorId: string().required(),
 })
 
+export const CreateReportEvidencesSchema = array()
+  .transform(v => v instanceof FileList ? Array(v) : v)
+  .of(
+    mixed()
+      .test('is-image', 'An evidence must be an image', f => f.type.startsWith('image/'))
+      .test('size', `Image too large, max ${EVIDENCE_MAX_SIZE / (1024 * 1024).toFixed(1)} MB`, f => f.size <= EVIDENCE_MAX_SIZE)
+  )
+  .min(1, 'Please upload at least 1 evidence')
+  .max(2, 'You can upload up to 2 evidences')
+  .default([])
+
 /**
  * @typedef {import('yup').InferType<typeof ReportSchema>} Report
  */
 
-export const CreateReportSchema = ReportSchema.pick(['cat', 'area', 'address', 'title', 'details', 'asAnon', 'name', 'email', 'phone', 'evidences', 'alertEmail', 'alertSms', 'confirmation'])
+export const CreateReportSchema = ReportSchema.pick(['cat', 'area', 'address', 'title', 'details', 'asAnon', 'name', 'email', 'phone', 'alertEmail', 'alertSms', 'confirmation']).shape({
+  evidences: CreateReportEvidencesSchema
+})
 
 /**
  * @typedef {import('yup').InferType<typeof CreateReportSchema>} CreateReport

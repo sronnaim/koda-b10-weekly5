@@ -6,8 +6,8 @@ import { fakeStore } from "../redux/store";
 
 /**
  * 
- * @param {Omit<import("../../../schemas/report").Report, 'id' | 'createdAt'>} data 
- * @return {Promise<import("../../../schemas/report").Report>}
+ * @param {Omit<import("../../../features/reports/schema/report.schema").CreateReport, 'evidences'>} data
+ * @return {Promise<import("../../../features/reports/schema/report.schema").Report>}
  */
 export async function createReport(data) {
   await fakeReady
@@ -33,7 +33,7 @@ export async function createReport(data) {
 
 /**
  * @param {string} id 
- * @returns {Promise<import("../../../schemas/report").Report>}
+ * @returns {Promise<import("../../../features/reports/schema/report.schema").Report>}
  */
 export async function getReportById(id) {
   await fakeReady
@@ -48,4 +48,10 @@ export async function getReportsByUserId(userId) {
 export async function getAllReports() {
   await fakeReady
   return selectAllReports(fakeStore.getState())
+}
+
+export async function deleteReport(id) {
+  await fakeReady
+  fakeStore.dispatch(reportsActions.reportDeleted(id))
+  return id
 }

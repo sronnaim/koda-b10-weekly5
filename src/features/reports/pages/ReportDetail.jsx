@@ -1,7 +1,7 @@
 import { LuArrowLeft, LuShare, LuSearch, LuClock, LuThumbsUp, LuUser, LuCpu, LuShieldCheck, LuInbox } from 'react-icons/lu'
 import { Link, useParams } from 'react-router'
 import StatusBadge from '../../../components/ui/StatusBadge'
-import { REPORT_CATEGORIES } from '../../../schemas/report'
+import { REPORT_CATEGORIES } from '../schema/report.schema'
 import { paths } from '../../../app/paths'
 import { format, fromUnixTime } from 'date-fns'
 import { getReportById } from '../reports.api'
@@ -17,10 +17,11 @@ function Report() {
 
   const { error, loading, value: report } = useAsync(async () => await getReportById(id), [id])
 
+  console.log(report)
+
   if (loading)
     return <main>Loading...</main>
-
-  if (error)
+  else if (error)
     return (
       <main className="mx-auto max-w-272 grow px-4 mt-16 text-center">
         <h1 className="font-serif text-xl text-secondary font-semibold">{HEADINGS[error.status]}</h1>
@@ -30,8 +31,7 @@ function Report() {
         <Link to={paths.feed} className="inline-block mt-4 text-primary text-sm">Back to live feed</Link>
       </main>
     )
-
-  return (
+  else return (
     <main className="max-w-272 mx-auto px-4">
       <div className="mt-10 md:mt-16 grid md:grid-cols-[1fr_auto] gap-6">
         <span className="flex justify-between items-center w-full md:col-span-2">
@@ -150,7 +150,7 @@ function Report() {
                   Submitted
                 </span>
               </hgroup>
-              <span className="flex text-xs flex-wrap font-semibold gap-1">{report.author.fullName}<time
+              <span className="flex text-xs flex-wrap font-semibold gap-1">{report.author?.fullName || 'Anon'}<time
                 className="font-mono text-on-surface-low font-normal"
                 dateTime={fromUnixTime(report.createdAt).toISOString()}>· {format(fromUnixTime(report.createdAt), 'MMM d, h:mm a')}</time></span>
               <span className="text-xs my-2 border border-outline p-4 rounded-2xl">Citizen attached evidences.</span>
@@ -234,7 +234,7 @@ function Report() {
               </li>
               <li>
                 <h3>Reported By</h3>
-                <p>{report.author.fullName}</p>
+                <p>{report.author?.fullName || 'Anon'}</p>
               </li>
               <li>
                 <h3>Field Officer</h3>

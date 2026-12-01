@@ -2,7 +2,7 @@ import { FakeError } from "../../lib/fakeServer/error";
 import { fileAReport, getReport, getReports, getReportsByToken } from "../../lib/fakeServer/reports/reports.service";
 
 /**
- * @param {import("../../schemas/report").CreateReport} reportData 
+ * @param {import("./schema/report.schema").CreateReport} reportData 
  */
 export async function fileReport(token, reportData) {
   return await fileAReport(token, reportData)

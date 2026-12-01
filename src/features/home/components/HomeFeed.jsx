@@ -5,7 +5,7 @@ import { paths } from '../../../app/paths'
 
 /**
  * @typedef {Object} HomeCardProps
- * @property {import('../../../schemas/report').Report} report
+ * @property {import('../../reports/schema/report.schema').Report} report
  */
 
 /**
@@ -54,7 +54,7 @@ function Card({ report }) {
 
 /**
  * @typedef {Object} HomeFeedProps
- * @property {import('../../../schemas/report').Report[]} reports
+ * @property {import('../../reports/schema/report.schema').Report[]} reports
  */
 
 /**

@@ -1,6 +1,6 @@
 import { array, mixed, number, object, ref, string } from "yup";
 
-const AVATAR_MAX_SIZE = 1 * 1024 * 1024 // 2 MB
+const AVATAR_MAX_SIZE = 1 * 1024 * 1024
 
 export const ALERT_OPTIONS = Object.freeze({
   STATUS_UPDATE: "status-update",
@@ -50,10 +50,8 @@ export const UserSchema = object({
 
 export const CreateUserSchema = UserSchema.pick(['email', 'fullName', 'password', 'phone', 'nik'])
 
-
 export const AvatarFileSchema = mixed()
   .transform(value => value instanceof FileList ? value.item(0) : value)
-  .test('is-file', 'Not a file', f => !f || f instanceof File)
   .test('is-image', 'Only images are allowed', f => !f || f.type.startsWith('image/'))
   .test('size', `Image too large, max ${AVATAR_MAX_SIZE / (1024 * 1024).toFixed(1)} MB`, f => !f || f.size <= AVATAR_MAX_SIZE)
   .nullable()

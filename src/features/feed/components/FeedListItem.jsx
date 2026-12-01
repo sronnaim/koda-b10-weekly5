@@ -1,7 +1,7 @@
 import { LuFileText, LuMapPin, LuThumbsUp } from 'react-icons/lu'
 import StatusBadge from '../../../components/ui/StatusBadge'
 import { generatePath, Link } from 'react-router'
-import { REPORT_CATEGORIES } from '../../../schemas/report'
+import { REPORT_CATEGORIES } from '../../reports/schema/report.schema'
 import { paths } from '../../../app/paths'
 import { format, fromUnixTime } from 'date-fns'
 

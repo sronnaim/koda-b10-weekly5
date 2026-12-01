@@ -1,14 +1,15 @@
-import { REPORT_STATUSES } from "../../../schemas/report";
+import { REPORT_STATUSES } from "../../../features/reports/schema/report.schema";
 import { FakeError } from "../error";
+import { addReportEvidences } from "../evidences/evidences.service";
 import { requireUser } from "../sessions/sessions.service";
 import { getUserPublic } from "../users/users.service";
-import { createReport, getAllReports, getReportById, getReportsByUserId } from "./reports.repo";
+import { createReport, deleteReport, getAllReports, getReportById, getReportsByUserId } from "./reports.repo";
 
 /**
  * @param {string} token 
- * @param {import("../../../schemas/report").CreateReport} reportData 
+ * @param {import("../../../features/reports/schema/report.schema").CreateReport} reportData 
  */
-export async function fileAReport(token, reportData) {
+export async function fileAReport(token, { evidences, ...reportData }) {
   const user = await requireUser(token)
   const createdReport = await createReport({
     ...reportData,
@@ -16,6 +17,14 @@ export async function fileAReport(token, reportData) {
     upvotes: 0,
     authorId: user.id,
   })
+
+  try {
+    await addReportEvidences(token, createdReport.id, evidences)
+  } catch (err) {
+    await deleteReport(createdReport.id)
+    throw err
+  }
+
   return createdReport
 }
 

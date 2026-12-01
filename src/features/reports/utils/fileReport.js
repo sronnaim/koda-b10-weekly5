@@ -1,4 +1,4 @@
-import { FILE_REPORT_STEPS } from "../../../schemas/report"
+import { FILE_REPORT_STEPS } from "../schema/report.schema"
 
 export function getStepsLength() {
   return Object.keys(FILE_REPORT_STEPS).length

@@ -2,7 +2,7 @@ import { generatePath, Link, Navigate, Outlet, ScrollRestoration, useMatches, us
 import { FormProvider, useForm } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
 import { LuShield } from "react-icons/lu"
-import { CreateReportSchema, FILE_REPORT_STEPS } from "../../../schemas/report"
+import { CreateReportSchema, FILE_REPORT_STEPS } from "../schema/report.schema"
 import { paths } from "../../../app/paths"
 import { getNextStep, getPrevStep, getStepIndexByHandle, getStepsLength } from "../utils/fileReport"
 import { fileReport } from "../reports.api"

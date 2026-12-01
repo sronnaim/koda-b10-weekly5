@@ -1,6 +1,6 @@
 import { useFormContext } from "react-hook-form"
 import FieldError from "../../../components/ui/FieldError"
-import { REPORT_CATEGORIES, REPORT_FIELDS } from "../../../schemas/report"
+import { REPORT_CATEGORIES, REPORT_FIELDS } from "../schema/report.schema"
 
 const categories = Object.entries(REPORT_CATEGORIES)
 

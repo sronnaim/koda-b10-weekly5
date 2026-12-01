@@ -6,7 +6,7 @@ import { paths } from "../../../app/paths"
 
 /**
  * 
- * @param {import("../../../schemas/report").Report} report 
+ * @param {import("../../reports/schema/report.schema").Report} report 
  */
 function Receipt() {
   // const { id } = useParams()

@@ -2,7 +2,7 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import { PersistGate } from 'redux-persist/integration/react'
 import { Provider as ReduxProvider } from 'react-redux'
 
-import { FILE_REPORT_STEPS } from './schemas/report'
+import { FILE_REPORT_STEPS } from './features/reports/schema/report.schema'
 import { paths } from './app/paths'
 
 import AppLayout from './AppLayout'

@@ -16,7 +16,6 @@ function FileReportEvidence() {
   }, [previews])
 
   function handleRemove(index) {
-    console.log(index)
     setValue('evidences', evidences.filter((_, i) => i !== index), { shouldDirty: true, shouldValidate: true })
   }
 
@@ -40,7 +39,7 @@ function FileReportEvidence() {
             video
             clips (JPG, MP4,
             M4A)</span>
-          <input type="file" id="file-upload-all" name="file" multiple className="hidden" onChange={handleUpload} />
+          <input type="file" id="file-upload-all" accept='image/*' multiple className="hidden" onChange={handleUpload} />
         </label>
         <FieldError error={errors.evidences} />
         <div
