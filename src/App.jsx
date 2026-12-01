@@ -32,6 +32,8 @@ import HelpPage from './features/help/pages/Help'
 import AdminPage from './features/admin/pages/Admin'
 import LoginPage from './features/login/pages/Login'
 import RegisterPage from './features/register/pages/Register'
+import RootErrorPage from './pages/RootError'
+import NotFoundPage from './pages/NotFound'
 
 import { appPersistor, appStore } from './app/redux/store'
 import { authMiddleware } from './app/middlewares'
@@ -39,9 +41,10 @@ import { syncSessionThunk } from './app/redux/slices/session.slice'
 
 const router = createBrowserRouter([{
   Component: AppLayout,
+  ErrorBoundary: RootErrorPage,
   children: [{
     path: paths.home,
-    Component: HomePage
+    Component: HomePage,
   }, {
     path: paths.newReport,
     middleware: [authMiddleware],
@@ -104,6 +107,9 @@ const router = createBrowserRouter([{
   }, {
     path: paths.admin,
     Component: AdminPage
+  }, {
+    path: '*',
+    Component: NotFoundPage
   }]
 }, {
   path: paths.login,

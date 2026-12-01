@@ -14,7 +14,6 @@ import { paths } from '../../../app/paths'
  * @returns 
  */
 function Card({ report }) {
-  console.log(report)
   return (
     <li className='w-full'>
       <div>

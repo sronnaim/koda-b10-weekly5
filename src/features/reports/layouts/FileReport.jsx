@@ -1,4 +1,4 @@
-import { generatePath, Link, Navigate, Outlet, ScrollRestoration, useMatches, useNavigate } from "react-router"
+import { generatePath, Link, Navigate, Outlet, useMatches, useNavigate } from "react-router"
 import { FormProvider, useForm } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
 import { LuShield } from "react-icons/lu"
@@ -50,7 +50,6 @@ export default function FileReport() {
 
   return (
     <main className="mx-auto container max-w-272 grow px-4 mt-10 md:mt-16" id="new-report">
-      <ScrollRestoration />
       <div className="grid gap-8 md:grid-cols-[auto_1fr]">
         <section className="md:max-w-64 flex flex-col gap-4">
           <div>

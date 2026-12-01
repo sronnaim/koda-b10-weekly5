@@ -7,10 +7,6 @@ import { format, fromUnixTime } from 'date-fns'
 import useAsync from '../../../hooks/useAsync'
 import { getReportDetailById } from '../reports.api'
 
-const HEADINGS = {
-  404: 'Report could not be found',
-  500: 'Something went wrong'
-}
 
 function Report() {
   const { id } = useParams()
@@ -18,18 +14,24 @@ function Report() {
   const { error, loading, value: report } = useAsync(async () => await getReportDetailById(id), [id])
 
   if (loading)
-    return <main>Loading...</main>
-
-  if (error)
     return (
-      <main className="mx-auto max-w-272 grow px-4 mt-16 text-center">
-        <h1 className="font-serif text-xl text-secondary font-semibold">{HEADINGS[error.status]}</h1>
-        <p className="text-sm text-on-surface-low mt-2">
-          {error.message}
-        </p>
-        <Link to={paths.feed} className="inline-block mt-4 text-primary text-sm">Back to live feed</Link>
+      <main>Loading...</main>
+    )
+
+  if (error.status === 404)
+    return (
+      <main className="grow flex items-center justify-center">
+        <div className="grid gap-4 p-4">
+          <h1 className="text-4xl font-semibold font-serif text-secondary">
+            Report not found!
+          </h1>
+          <p className="text-sm max-w-[30ch]">It may have been moved or deleted permanently.</p>
+          <Link to={paths.home} className="text-primary font-medium text-xs">Go back home</Link>
+        </div>
       </main>
     )
+  else if (error instanceof Error)
+    throw error
 
   return (
     <main className="max-w-272 mx-auto px-4">
@@ -214,7 +216,7 @@ function Report() {
               <li>
                 <h3>Location</h3>
                 <p>
-                  {`${report.address} · ${report.area}`}
+                  {`${report.address}`} · <span className='capitalize'>{report.area}</span>
                 </p>
               </li>
               <li>

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react"
-import { Outlet, useLocation } from "react-router"
+import { Outlet, ScrollRestoration, useLocation } from "react-router"
 import AuthModal from './components/AuthModal'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -14,6 +14,7 @@ function App() {
 
   return (
     <>
+      <ScrollRestoration />
       <AuthModal dialogRef={authDialogRef} />
       <Header authDialogRef={authDialogRef} />
       <Outlet />
