@@ -18,7 +18,7 @@ function Report() {
       <main>Loading...</main>
     )
 
-  if (error.status === 404)
+  if (error?.status === 404)
     return (
       <main className="grow flex items-center justify-center">
         <div className="grid gap-4 p-4">

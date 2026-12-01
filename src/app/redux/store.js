@@ -9,7 +9,7 @@ const appReducer = combineReducers({
 
 const persistConfig = {
   key: "app",
-  storage
+  storage,
 }
 
 export const appStore = configureStore({
