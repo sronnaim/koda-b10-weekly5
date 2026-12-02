@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react'
-import { Link, NavLink } from 'react-router'
+import { useCallback, useEffect, useRef } from 'react'
+import { Link, NavLink, useLocation } from 'react-router'
 import { LuLogIn, LuPlus, LuMenu, LuBell, LuX } from 'react-icons/lu'
 import UserChip from './UserChip'
 import { paths } from '../app/paths'
@@ -18,9 +18,15 @@ import { useCurrentUser } from '../features/session/session.hooks'
  * @returns 
  */
 function MobileMenuModal({ modalRef, user, handleSignIn }) {
-  function handleMenuClose() {
+  const handleMenuClose = useCallback(() => {
     modalRef.current?.close()
-  }
+  }, [modalRef])
+
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    handleMenuClose()
+  }, [pathname, handleMenuClose])
 
   return (
     <dialog ref={modalRef} className='max-h-none max-w-none'>
