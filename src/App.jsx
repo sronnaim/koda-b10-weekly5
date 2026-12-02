@@ -48,6 +48,7 @@ const router = createBrowserRouter([{
     errorElement: <RouteError className="grow" />,
     children: [{
       path: paths.receipt,
+      middleware: [authMiddleware],
       Component: ReceiptPage,
     }, {
       path: paths.help,

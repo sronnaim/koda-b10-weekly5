@@ -29,7 +29,7 @@ function MobileMenuModal({ modalRef, user, handleSignIn }) {
 
   return (
     <dialog ref={modalRef} className='max-h-none max-w-none'>
-      <div className='h-screen w-screen py-4 flex flex-col items-center justify-between'>
+      <div className='h-svh w-screen py-4 flex flex-col items-center justify-between'>
         <Link
           to={paths.home}
           className="inline-flex items-center font-serif font-bold text-lg p-2 text-secondary"

@@ -1,24 +1,29 @@
 import { LuCopy, LuPrinter } from "react-icons/lu"
 import StatusBadge from "../../../components/ui/StatusBadge"
-import { generatePath, Link, useSearchParams } from "react-router"
+import { generatePath, Link, Navigate, useSearchParams } from "react-router"
 import { paths } from "../../../app/paths"
 import { format, fromUnixTime } from "date-fns"
 import useAsync from "../../../hooks/useAsync"
-import { getReportById } from "../../../lib/fakeServer/reports/reports.service"
+import { getReceipt } from "../../../lib/fakeServer/reports/reports.service"
+import { useSessionToken } from "../../session/session.hooks"
 
 /**
  * 
  * @param {import("../../reports/schema/report.schema").Report} report 
  */
 function Receipt() {
+  const token = useSessionToken()
   const [sp] = useSearchParams()
   const receiptId = sp.get('q')
 
-  const { value: report, error } = useAsync(async () => receiptId ? await getReportById(receiptId) : null, [receiptId])
+  const { value: report, error } = useAsync(async () => receiptId ? await getReceipt(token, receiptId) : null, [receiptId])
 
   function handlePrint() {
     window.print()
   }
+
+  if (!receiptId)
+    return <Navigate to={paths.home} replace />
 
   if (error)
     throw error
@@ -30,7 +35,7 @@ function Receipt() {
           <div>
             <div className="flex items-center justify-between mb-8 flex-wrap">
               <StatusBadge status="submitted" size="lg" />
-              <time className="font-mono text-xs">{format(fromUnixTime(report.createdAt), "[Logged] HH:mm A")}</time>
+              <time className="font-mono text-xs">{`Logged ${format(fromUnixTime(report.createdAt), "HH:mm a")}`}</time>
             </div>
             <hgroup className="flex flex-col gap-2">
               <p className="font-mono text-xs uppercase font-medium">Official Tracking Reference</p>

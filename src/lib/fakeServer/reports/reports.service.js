@@ -52,6 +52,16 @@ export async function getReportById(id) {
   }
 }
 
+export async function getReceipt(token, reportId) {
+  const user = await requireUser(token)
+  const report = await findReportById(reportId)
+
+  if (report.authorId !== user.id)
+    throw new FakeError(403, 'Unauthorized', "Report receipts can only be seen by their authors")
+
+  return report
+}
+
 export async function getReportsByToken(token) {
   const user = await requireUser(token)
   return await getReportsByUserId(user.id)
