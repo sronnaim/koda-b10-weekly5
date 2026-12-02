@@ -38,7 +38,7 @@ export default function FileReport() {
       return
 
     const newReport = await fileReport(token, data)
-    navigate(generatePath(paths.reportDetail, { id: newReport.id }))
+    navigate(generatePath(`${paths.receipt}?q=${newReport.id}`))
   }
 
   async function handleContinue(e) {
