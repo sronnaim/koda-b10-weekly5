@@ -1,8 +1,9 @@
-import { useOutletContext } from "react-router"
+import { Link, useOutletContext } from "react-router"
 import StatusBadge from "../../../components/ui/StatusBadge"
 import { format, fromUnixTime } from "date-fns"
 import { getCurrentUserReport } from "../../reports/reports.api"
 import useAsync from "../../../hooks/useAsync"
+import { paths } from "../../../app/paths"
 
 function MyComplaints() {
   const { token } = useOutletContext()
@@ -14,8 +15,8 @@ function MyComplaints() {
         ? <>
           <span className="text-xs flex justify-between items-center my-8">
             <h2 className="font-mono uppercase text-on-surface-low">Your Tracked Record (2)</h2>
-            <span className="font-semibold px-4 py-2 bg-primary text-on-primary rounded-full">+ File new
-              complaint</span>
+            <Link className="font-semibold px-4 py-2 bg-primary text-on-primary rounded-full" to={paths.newReport}>+ File new
+              complaint</Link>
           </span>
           <div className="border border-outline rounded-2xl overflow-x-auto">
             <table className="border-collapse w-full">

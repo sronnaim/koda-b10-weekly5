@@ -32,20 +32,38 @@ import HelpPage from './features/help/pages/Help'
 import AdminPage from './features/admin/pages/Admin'
 import LoginPage from './features/login/pages/Login'
 import RegisterPage from './features/register/pages/Register'
-import RootErrorPage from './pages/RootError'
-import NotFoundPage from './pages/NotFound'
 
 import { appPersistor, appStore } from './app/redux/store'
 import { authMiddleware } from './app/middlewares'
 import { syncSessionThunk } from './app/redux/slices/session.slice'
+import { RouteError } from './components/Error'
 
 const router = createBrowserRouter([{
   Component: AppLayout,
-  ErrorBoundary: RootErrorPage,
+  errorElement: <RouteError className="h-screen" />,
   children: [{
     path: paths.home,
     Component: HomePage,
   }, {
+    errorElement: <RouteError className="grow" />,
+    children: [{
+      path: paths.receipt,
+      Component: ReceiptPage,
+    }, {
+      path: paths.help,
+      Component: HelpPage,
+    }, {
+      path: paths.track,
+      Component: TrackPage,
+    }, {
+      path: paths.feed,
+      Component: FeedPage,
+    }, {
+      path: paths.admin,
+      Component: AdminPage
+    }]
+  },
+  {
     path: paths.newReport,
     middleware: [authMiddleware],
     Component: FileReportLayout,
@@ -92,24 +110,6 @@ const router = createBrowserRouter([{
       path: paths.mySecurity,
       Component: MySecurity
     }]
-  }, {
-    path: paths.feed,
-    Component: FeedPage
-  }, {
-    path: paths.track,
-    Component: TrackPage
-  }, {
-    path: paths.help,
-    Component: HelpPage
-  }, {
-    path: paths.receipt,
-    Component: ReceiptPage,
-  }, {
-    path: paths.admin,
-    Component: AdminPage
-  }, {
-    path: '*',
-    Component: NotFoundPage
   }]
 }, {
   path: paths.login,

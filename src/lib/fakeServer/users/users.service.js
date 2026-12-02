@@ -61,10 +61,10 @@ export async function registerUser(createData) {
   const email = normalizeEmail(createData.email)
 
   if (await findUserByEmail(email))
-    throw new FakeError(409, 'Email already registered')
+    throw new FakeError(409, 'Email already registered', 'Try logging in to existing account or use different email')
 
   if (createData.nik && await findUserByNIK(createData.nik))
-    throw new FakeError(409, 'NIK already registered')
+    throw new FakeError(409, 'NIK already registered', 'Try logging in with existing account or use different NIK or opt out')
 
   const newUser = {
     ...createData,
@@ -141,7 +141,7 @@ export async function getCurrentUser(token) {
 export async function updatePassword(token, currentPassword, newPassword) {
   const user = await requireUser(token)
   if (user.password !== currentPassword)
-    throw new FakeError(403, 'Unauthorized')
+    throw new FakeError(403, 'Unauthorized', 'Invalid credentials')
 
   return await updateUser(user.id, {
     ...user,

@@ -4,7 +4,6 @@ import { LuLogIn, LuPlus, LuMenu, LuBell, LuX } from 'react-icons/lu'
 import UserChip from './UserChip'
 import { paths } from '../app/paths'
 import { useCurrentUser } from '../features/session/session.hooks'
-import { useFloating } from '@floating-ui/react'
 
 /**
  * @typedef MobileMenuModalProps
@@ -16,7 +15,6 @@ import { useFloating } from '@floating-ui/react'
 /**
  * 
  * @param {MobileMenuModalProps} props 
- * @returns 
  */
 function MobileMenuModal({ modalRef, user, handleSignIn }) {
   const handleMenuClose = useCallback(() => {
@@ -28,9 +26,6 @@ function MobileMenuModal({ modalRef, user, handleSignIn }) {
   useEffect(() => {
     handleMenuClose()
   }, [pathname, handleMenuClose])
-
-
-  const { refs, setFloating } = useFloating()
 
   return (
     <dialog ref={modalRef} className='max-h-none max-w-none'>
@@ -224,6 +219,17 @@ export default function Header({ authDialogRef }) {
                     How It Works
                   </NavLink>
                 </li>
+                {
+                  user &&
+                  <li>
+                    <NavLink
+                      to={paths.myComplaints}
+                      className={({ isActive }) => isActive ? 'bg-primary text-on-primary flex justify-center py-2 px-3 rounded-full transition-colors duration-500' : 'flex justify-center py-2 px-3 rounded-full transition-colors duration-500'}
+                    >
+                      My Reports
+                    </NavLink>
+                  </li>
+                }
               </ul>
             </nav>
             <div className="md:flex md:items-center gap-2">

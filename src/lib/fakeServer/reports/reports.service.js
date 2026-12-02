@@ -35,7 +35,7 @@ export async function fileAReport(token, { evidences, ...reportData }) {
 export async function getReportById(id) {
   const foundReport = await findReportById(id)
 
-  if (!foundReport) throw new FakeError(404, 'Report could not be found')
+  if (!foundReport) throw new FakeError(404, 'Report not found', 'It may have been moved or deleted permanently')
 
   const evidences = await getEvidencesByReportId(foundReport.id)
 

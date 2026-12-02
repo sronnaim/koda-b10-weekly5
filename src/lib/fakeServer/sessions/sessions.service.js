@@ -12,12 +12,12 @@ export async function requireUser(token) {
   const session = await findSession(token)
 
   if (!session)
-    throw new FakeError(401, 'Unauthenticated')
+    throw new FakeError(401, 'Unauthenticated', "Please log in to continue")
 
   const foundUser = await findUserById(session.userId)
 
   if (!foundUser)
-    throw new FakeError(400, 'Unknown user')
+    throw new FakeError(400, 'Unknown user', 'Try logging in again or create new account')
 
   return foundUser
 }
