@@ -9,6 +9,7 @@ import { paths } from "../app/paths"
 import { useState } from "react"
 import { logout } from "../features/session/session.api"
 import { useCurrentUser, useSessionToken } from "../features/session/session.hooks"
+import { flip, useFloating } from "@floating-ui/react"
 
 /**
  * 
@@ -45,9 +46,13 @@ function UserChip() {
     if (!e.currentTarget.contains(e.relatedTarget)) setExpanded(false)
   }
 
+  const { refs, floatingStyles } = useFloating({
+    middleware: [flip()]
+  })
+
   return (
-    <div className='relative' onBlur={handleBlur}>
-      <button className='text-2xs flex justify-between gap-2 items-center px-1.5 py-0.5 border border-outline rounded-full' onClick={handleExpand}>
+    <div onBlur={handleBlur}>
+      <button ref={refs.setReference} className='text-2xs flex justify-between gap-2 items-center px-1.5 py-0.5 border border-outline rounded-full' onClick={handleExpand}>
         {ava
           ? <img src={ava} alt="Profile image preview" className="h-6 w-6 rounded-full object-cover overflow-hidden" />
           : <span className='w-6 h-6 flex items-center justify-center row-span-2 bg-success-container text-on-success-container border border-on-succes-container/25 rounded-full font-semibold uppercase'>{initial}</span>
@@ -58,20 +63,22 @@ function UserChip() {
         </span>
         {expanded ? <LuChevronUp size={8} /> : <LuChevronDown size={8} />}
       </button>
-      {expanded && <div id='chip-menu' className='fixed top-[25%] md:top-8 md:absolute flex flex-col *:not-last:border-b *:not-last:border-outline overflow-hidden text-2xs rounded-lg border border-outline bg-surface-container px-3 py-2'>
-        <span className='flex flex-col pb-1'>
-          <span className='font-semibold text-secondary'>{user.fullName}</span>
-          <span className='font-mono text-on-surface-low'>{user.email}</span>
-        </span>
-        <span className='flex items-center'>
-          <LuUser size={10} />
-          <Link to={paths.myComplaints} className='truncate'>My Filed Reports</Link>
-        </span>
-        <span className='flex items-center text-danger'>
-          <LuLogOut size={10} />
-          <Link to={paths.home} onClick={handleLogout}>Sign Out</Link>
-        </span>
-      </div>
+      {
+        expanded &&
+        <div ref={refs.setFloating} style={floatingStyles} id='chip-menu' className='grid px-3 *:not-last:border-b *:not-last:border-outline *:py-2 overflow-hidden text-2xs rounded-lg border border-outline bg-surface-container'>
+          <div className='grid'>
+            <span className='font-semibold text-secondary'>{user.fullName}</span>
+            <span className='font-mono text-on-surface-low'>{user.email}</span>
+          </div>
+          <div className='flex gap-2 items-center'>
+            <LuUser size={10} />
+            <Link to={paths.myComplaints}>My Filed Reports</Link>
+          </div>
+          <div className='flex gap-2 items-center text-danger'>
+            <LuLogOut size={10} />
+            <Link to={paths.home} onClick={handleLogout}>Sign Out</Link>
+          </div>
+        </div>
       }
     </div>
   )

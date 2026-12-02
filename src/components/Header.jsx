@@ -4,6 +4,7 @@ import { LuLogIn, LuPlus, LuMenu, LuBell, LuX } from 'react-icons/lu'
 import UserChip from './UserChip'
 import { paths } from '../app/paths'
 import { useCurrentUser } from '../features/session/session.hooks'
+import { useFloating } from '@floating-ui/react'
 
 /**
  * @typedef MobileMenuModalProps
@@ -27,6 +28,9 @@ function MobileMenuModal({ modalRef, user, handleSignIn }) {
   useEffect(() => {
     handleMenuClose()
   }, [pathname, handleMenuClose])
+
+
+  const { refs, setFloating } = useFloating()
 
   return (
     <dialog ref={modalRef} className='max-h-none max-w-none'>
@@ -193,8 +197,8 @@ export default function Header({ authDialogRef }) {
             </svg>
             WargaReport
           </Link>
-          <div className="hidden md:grow md:flex md:flex-row md:items-center text-sm [&_a]:py-2 [&_a]:px-4 [&_a]:flex [&_a]:items-center [&_a]:text-center [&_a]:gap-2">
-            <nav className="md:grow">
+          <div className="hidden md:grow md:flex md:flex-row md:items-center text-sm">
+            <nav className="md:grow [&_a]:py-2 [&_a]:px-4 [&_a]:flex [&_a]:items-center [&_a]:text-center [&_a]:gap-2">
               <ul className="md:flex md:items-center md:justify-center">
                 <li>
                   <NavLink
