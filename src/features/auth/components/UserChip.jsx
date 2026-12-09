@@ -46,11 +46,10 @@ function UserChip() {
   return (
     <div onBlur={handleBlur}>
       <button ref={refs.setReference} className='text-2xs flex justify-between gap-2 items-center px-1.5 py-0.5 border border-outline rounded-full' onClick={handleExpand}>
-        {user && <span className='w-6 shrink-0 h-6 flex items-center justify-center row-span-2 bg-success-container text-on-success-container border border-on-succes-container/25 rounded-full font-semibold uppercase'>{getInitial(user.fullName)}</span>}
-        {/* {ava
-          ? <img src={ava} alt="Profile image preview" className="h-6 w-6 rounded-full object-cover overflow-hidden" />
-          : <span className='w-6 h-6 flex items-center justify-center row-span-2 bg-success-container text-on-success-container border border-on-succes-container/25 rounded-full font-semibold uppercase'>{initial}</span>
-        } */}
+        {user && user.avatar
+          ? <img src={user.avatar} alt="Profile image preview" className="h-6 w-6 rounded-full object-cover overflow-hidden" />
+          : <span className='w-6 h-6 flex items-center justify-center row-span-2 bg-success-container text-on-success-container border border-on-succes-container/25 rounded-full font-semibold uppercase'>{user && getInitial(user.fullName)}</span>
+        }
         <span className='grid items-start justify-center'>
           {user && <>
             <span className='font-semibold text-secondary truncate'>{user.fullName}</span>

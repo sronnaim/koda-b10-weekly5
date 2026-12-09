@@ -2,7 +2,7 @@ import { NavLink, Outlet } from "react-router"
 import { useCurrentUser } from "../../auth/hooks/useCurrentUser"
 
 function AccountLayout() {
-  const { user, loading, error } = useCurrentUser()
+  const { user, loading, error, refresh } = useCurrentUser()
 
   if (error)
     throw error
@@ -36,7 +36,7 @@ function AccountLayout() {
           </ul>
         </div>
         {loading && <div>Loading ...</div>}
-        {user && <Outlet context={{ user }} />}
+        {user && <Outlet context={{ user, refresh }} />}
       </div>
     </main>
   )

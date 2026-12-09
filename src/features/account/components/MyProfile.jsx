@@ -9,13 +9,13 @@ import { getInitial } from "../../../utils/initial"
 import { useProfileUpdate } from "../hooks/useProfileUpdate"
 
 function MyProfile() {
-  const { user } = useOutletContext()
+  const { user: { avatar: currentAvatar, ...user } } = useOutletContext()
   const update = useProfileUpdate()
 
   const { register, handleSubmit, trigger, watch, setError, formState: { errors } } = useForm({
     mode: 'onSubmit',
     resolver: yupResolver(UpdateProfileSchema),
-    defaultValues: user ?? { ...user }
+    defaultValues: user
   })
 
   async function onSubmit({ avatar, ...rest }) {
@@ -27,6 +27,8 @@ function MyProfile() {
       await update(updates)
       window.alert('Profile Updated')
     } catch (err) {
+      console.error(err)
+
       if (Array.isArray(err) && err.length > 0)
         return err.forEach(e => {
           if (e.status === 409 && e.statusText.toLowerCase().includes('email'))
@@ -34,13 +36,12 @@ function MyProfile() {
           else if (e.status === 409 && e.statusText.toLowerCase().includes('nik'))
             setError("nik", { message: e.statusText })
         })
-
-      console.error(err)
     }
   }
 
   const ava = watch('avatar')
-  const url = ava instanceof FileList && URL.createObjectURL(ava[0])
+  const file = ava instanceof FileList ? ava[0] : null
+  const url = file ? URL.createObjectURL(file) : currentAvatar
   useEffect(() => () => url && URL.revokeObjectURL(url), [url])
 
   const { onChange, ...avatar } = register('avatar')
@@ -58,7 +59,7 @@ function MyProfile() {
             {
               url
                 ? <img src={url} alt="Avatar preview" className="h-18 w-18 rounded-full overflow-hidden object-cover" />
-                : user.avatar
+                : currentAvatar
                   ? <img src={user.avatar} alt="Avatar preview" className="h-18 w-18 rounded-full overflow-hidden object-cover" />
                   : <span
                     className="w-18 h-18 bg-success-container text-on-success-container border-2 border-on-success-container/35 rounded-full inline-flex items-center justify-center uppercase">{getInitial(user.fullName)}</span>

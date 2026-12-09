@@ -51,8 +51,8 @@ export const UserSchema = object({
 export const CreateUserSchema = UserSchema.pick(['email', 'fullName', 'password', 'phone', 'nik'])
 
 export const AvatarFileSchema = mixed()
-  .transform(value => value instanceof FileList ? value.item(0) : value)
-  .test('is-image', 'Only images are allowed', f => !f || f.type.startsWith('image/'))
+  .transform(value => value instanceof FileList && value.item(0) || null)
+  .test('is-image', 'Only files of type image are allowed', v => !v || v && v instanceof File && v.type.startsWith('image/'))
   .test('size', `Image too large, max ${AVATAR_MAX_SIZE / (1024 * 1024).toFixed(1)} MB`, f => !f || f.size <= AVATAR_MAX_SIZE)
   .nullable()
 

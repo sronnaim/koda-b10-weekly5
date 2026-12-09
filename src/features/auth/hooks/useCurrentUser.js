@@ -1,15 +1,15 @@
 import { useDispatch, useSelector } from "react-redux"
 import { fetchMe } from "../../../entities/session/sessions.thunks"
 import { useAsync } from "../../../hooks/useAsync"
-import { selectSessionToken } from "../../../entities/session/session.slice"
+import { selectSession } from "../../../entities/session/session.slice"
 
 export function useCurrentUser() {
   const dispatch = useDispatch()
-  const token = useSelector(selectSessionToken)
+  const session = useSelector(selectSession)
 
   const { value: user, loading, error } = useAsync(
     () => dispatch(fetchMe()).unwrap(),
-    [dispatch, token]
+    [dispatch, session]
   )
 
   return { user, loading, error }

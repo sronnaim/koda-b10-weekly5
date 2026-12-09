@@ -19,3 +19,17 @@ export const updateProfileThunk = createAuthedThunk(
     return { ...user, ...payload }
   }
 )
+
+export const updatePasswordThunk = createAuthedThunk(
+  "me/update/password",
+  async ({ payload, user }, { rejectWithValue, dispatch }) => {
+    try {
+      if (user.password !== payload.currentPassword)
+        return rejectWithValue({ status: 403, statusText: "Password does not match" })
+
+      await dispatch(updateProfileThunk({ password: payload.newPassword })).unwrap()
+    } catch (err) {
+      return rejectWithValue(err)
+    }
+  }
+)

@@ -3,17 +3,22 @@ import { useForm } from 'react-hook-form'
 import FieldError from '../../../components/ui/FieldError'
 import PasswordField from '../../../components/ui/PasswordField'
 import { UpdatePasswordSchema } from '../../../entities/users/users.schema'
+import { usePasswordUpdate } from '../hooks/usePasswordUpdate'
 
 function MySecurity() {
   const { register, handleSubmit, setError, reset, formState: { errors } } = useForm({
     resolver: yupResolver(UpdatePasswordSchema),
   })
 
-  async function onSubmit() {
+  const update = usePasswordUpdate()
+
+  async function onSubmit(data) {
     try {
+      await update(data)
       window.alert('Password updated!')
       reset()
     } catch (err) {
+      console.error(err)
       if (err.status === 403)
         return setError('currentPassword', { message: 'Invalid password' })
 
