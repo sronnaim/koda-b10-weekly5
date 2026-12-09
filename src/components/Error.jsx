@@ -1,6 +1,6 @@
 import { isRouteErrorResponse, Link, useRouteError } from "react-router"
 import { paths } from "../app/paths"
-import { FakeError } from "../lib/fakeServer/error"
+import { AppError } from "../lib/error"
 
 export function RouteError({ className }) {
   const error = useRouteError()
@@ -10,7 +10,7 @@ export function RouteError({ className }) {
   return (
     <main className={`${className} flex items-center justify-center`}>
       <div className="grid gap-4 p-4">
-        {isRouteErrorResponse(error) || error instanceof FakeError
+        {isRouteErrorResponse(error) || error instanceof AppError
           ? (
             <>
               <h1 className="text-4xl font-semibold font-serif text-secondary">

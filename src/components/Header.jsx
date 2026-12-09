@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { LuLogIn, LuPlus, LuMenu, LuBell, LuX } from 'react-icons/lu'
-import UserChip from './UserChip'
 import { paths } from '../app/paths'
-import { useCurrentUser } from '../features/session/session.hooks'
+import { useSession } from '../features/auth/hooks/useSession'
+import UserChip from '../features/auth/components/UserChip'
 
 /**
  * @typedef MobileMenuModalProps
@@ -84,12 +84,23 @@ function MobileMenuModal({ modalRef, user, handleSignIn }) {
                 How It Works
               </NavLink>
             </li>
+            {
+              user &&
+              <li>
+                <NavLink
+                  to={paths.myComplaints}
+                  className={({ isActive }) => isActive ? 'bg-primary text-on-primary justify-center py-2 px-3 rounded-full transition-colors duration-500 flex' : 'flex justify-center py-2 px-3 rounded-full transition-colors duration-500'}
+                >
+                  My Reports
+                </NavLink>
+              </li>
+            }
           </ul>
         </nav>
         <div className='text-on-surface text-xs grid gap-2'>
           <span className='flex items-center'>
             {user && <NavLink to={paths.home} className="px-1! relative w-fit"><LuBell size={16} /><span className='absolute translate-x-3 -translate-y-5 w-1.5 h-1.5 rounded-full bg-primary flex' /></NavLink>}
-            {user ? <UserChip user={user} /> : <button
+            {user ? <UserChip /> : <button
               className="flex justify-center items-center gap-2 py-2 px-3 rounded-full"
               onClick={handleSignIn}
             >
@@ -137,8 +148,8 @@ function MenuBtn(props) {
  * @param {HeaderProps} props 
  */
 export default function Header({ authDialogRef }) {
-  const user = useCurrentUser()
   const modalRef = useRef(null)
+  const { user } = useSession()
 
   function handleSignIn() {
     if (authDialogRef.current)
@@ -192,8 +203,8 @@ export default function Header({ authDialogRef }) {
             </svg>
             WargaReport
           </Link>
-          <div className="hidden md:grow md:flex md:flex-row md:items-center text-sm">
-            <nav className="md:grow [&_a]:py-2 [&_a]:px-4 [&_a]:flex [&_a]:items-center [&_a]:text-center [&_a]:gap-2">
+          <div className="hidden md:grow md:flex md:flex-row md:items-center text-xs">
+            <nav className="md:grow [&_a]:py-2 [&_a]:px-0 md:[&_a]:px-4 [&_a]:flex [&_a]:items-center [&_a]:text-center [&_a]:gap-2">
               <ul className="md:flex md:items-center md:justify-center">
                 <li>
                   <NavLink
@@ -221,10 +232,10 @@ export default function Header({ authDialogRef }) {
                 </li>
                 {
                   user &&
-                  <li>
+                  <li className='hidden lg:inline-block'>
                     <NavLink
                       to={paths.myComplaints}
-                      className={({ isActive }) => isActive ? 'bg-primary text-on-primary flex justify-center py-2 px-3 rounded-full transition-colors duration-500' : 'flex justify-center py-2 px-3 rounded-full transition-colors duration-500'}
+                      className={({ isActive }) => isActive ? 'bg-primary text-on-primary justify-center py-2 px-3 rounded-full transition-colors duration-500 flex' : 'flex justify-center py-2 px-3 rounded-full transition-colors duration-500'}
                     >
                       My Reports
                     </NavLink>
@@ -235,18 +246,18 @@ export default function Header({ authDialogRef }) {
             <div className="md:flex md:items-center gap-2">
               <span className='flex items-center my-2'>
                 {user && <NavLink to={paths.home} className="px-1! relative w-fit"><LuBell size={16} /><span className='absolute translate-x-2 -translate-y-2 w-1.5 h-1.5 rounded-full bg-primary flex' /></NavLink>}
-                {user ? <UserChip /> : <button
-                  className="flex justify-center items-center gap-2 py-2 px-3 rounded-full"
-                  onClick={handleSignIn}
-                >
-                  <LuLogIn />
-                  Sign In
-                </button>}
-
+                {user ?
+                  <UserChip /> : <button
+                    className="flex justify-center items-center gap-2 py-2 px-3 rounded-full"
+                    onClick={handleSignIn}
+                  >
+                    <LuLogIn />
+                    Sign In
+                  </button>}
               </span>
               <Link
                 to={paths.newReport}
-                className="flex justify-center items-center gap-2 bg-primary py-2 px-3 text-on-primary rounded-full"
+                className="flex shrink justify-center items-center gap-2 bg-primary py-2 px-3 text-on-primary rounded-full"
               >
                 <LuPlus />
                 Report
