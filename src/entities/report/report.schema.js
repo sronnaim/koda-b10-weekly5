@@ -1,7 +1,7 @@
 import { LuBuilding, LuDroplet, LuSun, LuTrash2, LuTriangleAlert, LuVolume2 } from 'react-icons/lu'
 import { array, boolean, mixed, number, object, string } from 'yup'
-import { paths } from '../../../app/paths'
-import { EvidenceSchema } from '../../evidences/model/evidence.schema'
+import { paths } from '../../app/paths'
+import { EvidenceSchema } from '../evidences/evidence.schema'
 
 const EVIDENCE_MAX_SIZE = 10 * 1024 * 1024
 

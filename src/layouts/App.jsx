@@ -3,6 +3,7 @@ import { Outlet, ScrollRestoration, useLocation } from "react-router"
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import AuthModal from "../features/auth/components/AuthModal"
+import ResetStoreBtn from "../features/dev/components/ResetStore"
 
 function AppLayout() {
   const authDialogRef = useRef(null)
@@ -19,6 +20,7 @@ function AppLayout() {
       <Header authDialogRef={authDialogRef} />
       <Outlet />
       <Footer />
+      <ResetStoreBtn />
     </>
   )
 }

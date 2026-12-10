@@ -4,13 +4,15 @@ import { storage } from "../lib/localstorage";
 import { usersReducer } from "../entities/users/users.slice";
 import { sessionReducer } from "../entities/session/session.slice";
 import { sessionsReducer } from "../entities/session/sessions.slice";
+import { evidencesReducer } from "../entities/evidences/evidences.slice";
+import { reportsReducer } from "../entities/report/reports.slice";
 
 const appReducer = combineReducers({
   session: sessionReducer,
   users: usersReducer,
   sessions: sessionsReducer,
-  reports: {},
-  evidences: {},
+  reports: reportsReducer,
+  evidences: evidencesReducer,
 })
 
 const persistConfig = {

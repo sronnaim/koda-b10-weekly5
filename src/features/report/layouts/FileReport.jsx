@@ -4,10 +4,14 @@ import { yupResolver } from "@hookform/resolvers/yup"
 import { LuShield } from "react-icons/lu"
 import { getNextStep, getPrevStep, getStepIndexByHandle, getStepsLength } from "../utils/fileReport"
 import { paths } from "../../../app/paths"
-import { CreateReportSchema, FILE_REPORT_STEPS } from "../../../entities/report/model/report.schema"
+import { CreateReportSchema, FILE_REPORT_STEPS } from "../../../entities/report/report.schema"
+import { useCurrentUser } from "../../auth/hooks/useCurrentUser"
+import { useCreateReport } from "../hooks/useCreateReport"
 
 function FileReportLayout() {
+  const create = useCreateReport()
   const navigate = useNavigate()
+  const { user } = useCurrentUser()
   const handle = useMatches().at(-1)?.handle
   const step = FILE_REPORT_STEPS[handle]
   const stepsLength = getStepsLength()
@@ -18,6 +22,11 @@ function FileReportLayout() {
   const methods = useForm({
     resolver: yupResolver(CreateReportSchema),
     mode: 'onSubmit',
+    values: user && {
+      name: user.fullName,
+      phone: user.phone,
+      email: user.email
+    }
   })
 
   const firstInvalidStep = Object.values(FILE_REPORT_STEPS)
@@ -29,9 +38,16 @@ function FileReportLayout() {
   if (firstInvalidStep)
     return <Navigate to={firstInvalidStep.path} replace />
 
-  async function onSubmit() {
-    // if (!user)
-    return
+  async function onSubmit(data) {
+    try {
+      if (!user)
+        return
+
+      const r = await create(data)
+      navigate(`${paths.receipt}?q=${r.id}`)
+    } catch (err) {
+      console.error(err)
+    }
   }
 
   async function handleContinue(e) {

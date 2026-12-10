@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router'
 import StatusBadge from '../components/ui/StatusBadge'
 import { format, fromUnixTime } from 'date-fns'
 import { paths } from '../app/paths'
-import { REPORT_CATEGORIES } from '../entities/report/model/report.schema'
+import { REPORT_CATEGORIES } from '../entities/report/report.schema'
 
 
 function ReportDetailPage() {

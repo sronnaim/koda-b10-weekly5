@@ -19,7 +19,7 @@ import FileReportLocation from '../features/report/components/FileReportLocation
 import FileReportEvidence from '../features/report/components/FileReportEvidence'
 import FileReportDetails from '../features/report/components/FileReportDetails'
 import { paths } from './paths'
-import { FILE_REPORT_STEPS } from '../entities/report/model/report.schema'
+import { FILE_REPORT_STEPS } from '../entities/report/report.schema'
 import { authMiddleware } from '../features/auth/middlewares/auth'
 
 const router = createBrowserRouter([{
@@ -46,6 +46,7 @@ const router = createBrowserRouter([{
   },
   {
     path: paths.newReport,
+    middleware: [authMiddleware],
     Component: FileReportLayout,
     children: [{
       index: true,
