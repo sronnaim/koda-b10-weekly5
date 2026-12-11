@@ -14,8 +14,6 @@ function ReceiptPage() {
   const receiptId = sp.get('q')
   const { report, loading } = useOwnReport(receiptId)
 
-  console.log(report)
-
   const handlePrint = () => {
     window.print()
   }

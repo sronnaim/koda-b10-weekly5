@@ -1,16 +1,30 @@
 import { useDispatch, useSelector } from "react-redux"
-import { selectReportById } from "../entities/report/reports.slice"
+import { selectAllReports, selectReportById } from "../entities/report/reports.slice"
 import { useAsync } from "./useAsync"
 import { PublicReportSchema } from "../entities/report/report.schema"
 import { getOwnReports } from "../entities/report/reports.thunks"
-import { selectEvidencesByReportId } from "../entities/evidences/evidences.slice"
+import { selectAllEvidences, selectEvidencesByReportId } from "../entities/evidences/evidences.slice"
+
+export function useReportsPublic() {
+  const rs = useSelector(state => selectAllReports(state))
+  const es = useSelector(state => selectAllEvidences(state))
+
+  return rs.map(r => PublicReportSchema.cast({
+    ...r,
+    name: r.asAnon ? "Anon" : r.name,
+    authorId: r.asAnon ? "" : r.authorId,
+    evidences: es.filter(e => e.reportId === r.id)
+  }, { stripUnknown: true }))
+}
 
 export function useReportPublic(id) {
   const r = useSelector(state => selectReportById(state, id))
   const e = useSelector(state => selectEvidencesByReportId(state, id))
 
-  return r && PublicReportSchema.cast({
+  return PublicReportSchema.cast({
     ...r,
+    name: r.asAnon ? "Anon" : r.name,
+    authorId: r.asAnon ? "" : r.authorId,
     evidences: e
   }, { stripUnknown: true })
 }
@@ -23,4 +37,14 @@ export function useOwnReport(id) {
   }, [id, dispatch])
 
   return { report, error, loading }
+}
+
+export function useOwnReports() {
+  const dispatch = useDispatch()
+
+  const { value: reports, error, loading } = useAsync(async () => {
+    return await dispatch(getOwnReports()).unwrap()
+  }, [dispatch])
+
+  return { reports, error, loading }
 }

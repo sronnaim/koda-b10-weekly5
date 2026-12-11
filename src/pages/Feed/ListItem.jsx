@@ -1,9 +1,9 @@
 import { LuFileText, LuMapPin, LuThumbsUp } from 'react-icons/lu'
-import StatusBadge from '../../../components/ui/StatusBadge'
+import StatusBadge from '../../components/ui/StatusBadge'
 import { generatePath, Link } from 'react-router'
 import { format, fromUnixTime } from 'date-fns'
-import { REPORT_CATEGORIES } from '../../../entities/report/report.schema'
-import { paths } from '../../../app/paths'
+import { REPORT_CATEGORIES } from '../../entities/report/report.schema'
+import { paths } from '../../app/paths'
 
 /**
  * @typedef {Object} FeedListItemProps

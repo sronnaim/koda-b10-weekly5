@@ -1,7 +1,15 @@
+import { Link } from "react-router"
+import { useOwnReports } from "../../../hooks/reports"
+import { paths } from "../../../app/paths"
+import { format, fromUnixTime } from "date-fns"
+import StatusBadge from "../../../components/ui/StatusBadge"
+
 function MyComplaints() {
+  const { reports } = useOwnReports()
+
   return (
     <div id="complaints">
-      {/* {reports && reports.length > 0
+      {reports && reports.length > 0
         ? <>
           <span className="text-xs flex justify-between items-center my-8">
             <h2 className="font-mono uppercase text-on-surface-low">Your Tracked Record (2)</h2>
@@ -50,7 +58,7 @@ function MyComplaints() {
         : <span className="text-xs flex justify-between items-center my-8">
           <h2 className="font-mono uppercase text-on-surface-low">You have not filed any report</h2>
         </span>
-      } */}
+      }
     </div>
   )
 }

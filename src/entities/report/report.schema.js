@@ -123,7 +123,7 @@ export const ReportSchema = object({
   authorId: string().required(),
 })
 
-export const PublicReportSchema = ReportSchema.omit(["phone", "email", "alertEmail", "alertSms", "confirmation"])
+export const PublicReportSchema = ReportSchema.omit(["phone", "email", "alertEmail", "alertSms", "confirmation", "asAnon"])
 
 export const CreateReportEvidencesSchema = array()
   .transform(v => v instanceof FileList ? Array(v) : v)

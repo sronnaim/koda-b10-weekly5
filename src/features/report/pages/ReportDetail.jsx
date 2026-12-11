@@ -121,7 +121,7 @@ function ReportDetailPage() {
                   Submitted
                 </span>
               </hgroup>
-              <span className="flex text-xs flex-wrap font-semibold gap-1">{report.author?.fullName || 'Anon'}<time
+              <span className="flex text-xs flex-wrap font-semibold gap-1">{report.name}<time
                 className="font-mono text-on-surface-low font-normal"
                 dateTime={fromUnixTime(report.createdAt).toISOString()}>· {format(fromUnixTime(report.createdAt), 'MMM d, h:mm a')}</time></span>
               <span className="text-xs my-2 border border-outline p-4 rounded-2xl">Citizen attached evidences.</span>
@@ -203,7 +203,7 @@ function ReportDetailPage() {
               </li>
               <li>
                 <h3>Reported By</h3>
-                <p>{report.author?.fullName || 'Anon'}</p>
+                <p>{report.name}</p>
               </li>
               <li>
                 <h3>Field Officer</h3>

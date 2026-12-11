@@ -11,13 +11,15 @@ export const evidencesSlice = createSlice({
   reducers: {},
   extraReducers: builder =>
     builder
-      .addCase(addReportThunk.fulfilled, (state, { payload: { id, evidences, authorId } }) => {
+      .addCase(addReportThunk.fulfilled, (state, { payload: { id: rId, evidences, authorId } }) => {
         evidencesAdapter.addMany(state, evidences.map(e => {
+          const id = v4()
           return ({
             ...e,
-            id: v4(),
-            reportId: id,
+            id,
+            reportId: rId,
             authorId,
+            url: `https://picsum.photos/seed/${id}/800/450`,
             createdAt: getUnixTime(new Date())
           })
         }))

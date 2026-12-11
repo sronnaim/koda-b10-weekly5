@@ -1,7 +1,7 @@
 import { LuArrowRight, LuCamera } from 'react-icons/lu'
-import Feed from '../features/home/components/Feed'
+import Feed from './Feed'
 import { Link } from 'react-router'
-import { paths } from '../app/paths'
+import { paths } from '../../app/paths'
 
 function Home() {
 
@@ -84,7 +84,7 @@ function Home() {
           </li>
         </ol>
       </section>
-      {/* <Feed reports={reports} /> */}
+      <Feed />
     </main>
   )
 }

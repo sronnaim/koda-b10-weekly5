@@ -1,7 +1,8 @@
 import { LuMapPin, LuThumbsUp } from 'react-icons/lu'
 import { generatePath, Link } from 'react-router'
-import StatusBadge from '../../../components/ui/StatusBadge'
-import { paths } from '../../../app/paths'
+import StatusBadge from '../../components/ui/StatusBadge'
+import { paths } from '../../app/paths'
+import { useReportsPublic } from '../../hooks/reports'
 
 /**
  * @typedef {Object} HomeCardProps
@@ -62,7 +63,8 @@ function Card({ report }) {
  * @param {HomeFeedProps} props 
  * @returns 
  */
-function HomeFeed({ reports }) {
+function HomeFeed() {
+  const reports = useReportsPublic()
   return (
     <section className="mt-8 pt-6 border-t border-outline">
       <div className="flex items-end flex-wrap gap-2">
