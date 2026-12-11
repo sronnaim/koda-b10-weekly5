@@ -1,6 +1,7 @@
+import { getUnixTime } from "date-fns";
 import { createAuthedThunk } from "../../lib/auth";
 import { generateId } from "../../utils/generateReportId";
-import { selectReportById } from "./reports.slice";
+import { selectReportById, selectReportsByUserId } from "./reports.slice";
 
 export const addReportThunk = createAuthedThunk(
   "reports/add",
@@ -17,13 +18,14 @@ export const addReportThunk = createAuthedThunk(
         ...payload,
         id,
         evidences: [...evidences].map(e => ({ fileName: e.name, type: e.type, size: e.size, url: `https://picsum.photos/seed/${id}/800/450` })),
-        userId: user.id
+        userId: user.id,
+        createdAt: getUnixTime(new Date())
       }
     }
   }
 )
 
-export const getOwnReportById = createAuthedThunk(
-  "report/me",
-  async ({ payload }, { getState }) => selectReportById(getState(), payload.id)
+export const getOwnReports = createAuthedThunk(
+  "reports/me",
+  ({ user }, { getState }) => selectReportsByUserId(getState(), user.id)
 )

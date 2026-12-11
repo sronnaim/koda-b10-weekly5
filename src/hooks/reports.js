@@ -1,0 +1,21 @@
+import { useDispatch, useSelector } from "react-redux"
+import { selectReportById } from "../entities/report/reports.slice"
+import { useAsync } from "./useAsync"
+import { PublicReportSchema } from "../entities/report/report.schema"
+import { getOwnReports } from "../entities/report/reports.thunks"
+
+export function useReportPublic(id) {
+  const r = useSelector((state) => selectReportById(state, id))
+
+  return r && PublicReportSchema.cast(r, { stripUnknown: true })
+}
+
+export function useOwnReport(id) {
+  const dispatch = useDispatch()
+
+  const { value: report, error, loading } = useAsync(async () => {
+    return (await dispatch(getOwnReports()).unwrap()).find(r => r.id === id)
+  }, [id, dispatch])
+
+  return { report, error, loading }
+}

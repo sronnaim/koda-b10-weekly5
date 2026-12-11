@@ -24,4 +24,9 @@ export const evidencesSlice = createSlice({
       })
 })
 
+export const {
+  selectAll: selectAllEvidences,
+  selectById: selectEvidenceById,
+  selectTotal: selectTotalEvidences
+} = evidencesAdapter.getSelectors(state => state.evidences)
 export const evidencesReducer = evidencesSlice.reducer
