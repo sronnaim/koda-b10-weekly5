@@ -18,7 +18,7 @@ export const addReportThunk = createAuthedThunk(
         ...payload,
         id,
         evidences: [...evidences].map(e => ({ fileName: e.name, type: e.type, size: e.size, url: `https://picsum.photos/seed/${id}/800/450` })),
-        userId: user.id,
+        authorId: user.id,
         createdAt: getUnixTime(new Date())
       }
     }

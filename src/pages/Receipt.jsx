@@ -20,7 +20,6 @@ function ReceiptPage() {
     window.print()
   }
 
-
   if (loading)
     return <main>Loading...</main>
 

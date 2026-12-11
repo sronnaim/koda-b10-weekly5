@@ -24,6 +24,6 @@ export const selectReportsByUserId = createSelector(
     selectAllReports,
     (_, userId) => userId
   ],
-  (reports, userId) => reports.filter(r => r.userId === userId)
+  (reports, userId) => reports.filter(r => r.authorId === userId)
 )
 export const reportsReducer = reportsSlice.reducer
