@@ -56,8 +56,21 @@ function Admin() {
             <select name="agency" id="" className="text-xs">
               <option>Satpol PP Provinsi DKI Jakarta (Public Order)</option>
             </select>
-
           </label>
+          <div className="grid grid-cols-2">
+            <label className="grid">
+              <span className="uppercase font-mono text-2xs font-medium">Route to agency</span>
+              <select name="agency" id="" className="text-xs">
+                <option>Satpol PP Provinsi DKI Jakarta (Public Order)</option>
+              </select>
+            </label>
+            <label className="grid">
+              <span className="uppercase font-mono text-2xs font-medium">Route to agency</span>
+              <select name="agency" id="" className="text-xs">
+                <option>Satpol PP Provinsi DKI Jakarta (Public Order)</option>
+              </select>
+            </label>
+          </div>
         </form>
       </dialog>
       <div className="mt-10 md:mt-16">

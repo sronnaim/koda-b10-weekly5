@@ -6,8 +6,10 @@ import TrackPage from '../pages/Track'
 import HelpPage from '../pages/Help'
 import FeedPage from '../pages/Feed'
 import ReceiptPage from '../pages/Receipt'
+import AdminPage from '../features/admin/pages/Admin'
 import FileReportLayout from '../features/report/layouts/FileReport'
 import ReportDetailPage from '../features/report/pages/ReportDetail'
+import NotificationsPage from '../pages/Notifications'
 import AccountLayout from '../features/account/layouts/Account'
 import MyComplaints from '../features/account/components/MyComplaints'
 import MyProfile from '../features/account/components/MyProfile'
@@ -42,6 +44,12 @@ const router = createBrowserRouter([{
     }, {
       path: paths.feed,
       Component: FeedPage,
+    }, {
+      path: paths.admin,
+      Component: AdminPage
+    }, {
+      path: paths.notifications,
+      Component: NotificationsPage
     }]
   },
   {

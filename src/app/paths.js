@@ -7,6 +7,7 @@ export const paths = Object.freeze({
   newReportLocation: '/report/new/location',
   newReportEvidence: '/report/new/evidence',
   newReportDetails: '/report/new/details',
+  notifications: '/notifications',
   myAccountRoot: '/account',
   myComplaints: '/account/complaints',
   myProfile: '/account/profile',

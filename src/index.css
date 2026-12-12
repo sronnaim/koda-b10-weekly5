@@ -44,3 +44,16 @@
 
   --text-2xs: 0.625rem;
 }
+
+@layer base {
+
+  :where(a[href],
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex]:not([tabindex="-1"])):focus-visible {
+    @apply outline-offset-2 outline-2 outline-primary;
+  }
+}

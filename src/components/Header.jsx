@@ -99,7 +99,10 @@ function MobileMenuModal({ modalRef, user, handleSignIn }) {
         </nav>
         <div className='text-on-surface text-xs grid gap-2'>
           <span className='flex items-center'>
-            {user && <NavLink to={paths.home} className="px-1! relative w-fit"><LuBell size={16} /><span className='absolute translate-x-3 -translate-y-5 w-1.5 h-1.5 rounded-full bg-primary flex' /></NavLink>}
+            {user && <NavLink to={paths.notifications} className="px-1 relative w-fit">
+              <LuBell size={16} />
+              <span className='absolute translate-x-3 -translate-y-5 w-1.5 h-1.5 rounded-full bg-primary flex' />
+            </NavLink>}
             {user ? <UserChip /> : <button
               className="flex justify-center items-center gap-2 py-2 px-3 rounded-full"
               onClick={handleSignIn}
@@ -245,7 +248,9 @@ export default function Header({ authDialogRef }) {
             </nav>
             <div className="md:flex md:items-center gap-2">
               <span className='flex items-center my-2'>
-                {user && <NavLink to={paths.home} className="px-1! relative w-fit"><LuBell size={16} /><span className='absolute translate-x-2 -translate-y-2 w-1.5 h-1.5 rounded-full bg-primary flex' /></NavLink>}
+                {user && <NavLink to={paths.notifications} className="px-1! relative w-fit">
+                  <LuBell size={16} /><span className='absolute translate-x-2 -translate-y-2 w-1.5 h-1.5 rounded-full bg-primary flex' />
+                </NavLink>}
                 {user ?
                   <UserChip /> : <button
                     className="flex justify-center items-center gap-2 py-2 px-3 rounded-full"
