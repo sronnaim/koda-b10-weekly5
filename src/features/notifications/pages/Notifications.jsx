@@ -1,6 +1,6 @@
 import { Link } from "react-router"
-import StatusBadge from "../components/ui/StatusBadge"
-import { paths } from "../app/paths"
+import StatusBadge from "../../../components/ui/StatusBadge"
+import { paths } from "../../../app/paths"
 import { LuArrowRight, LuCheck } from "react-icons/lu"
 
 function Notifications() {
